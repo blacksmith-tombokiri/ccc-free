@@ -1,11 +1,5 @@
 # CHANGELOG
 
-## Ver.2.0 (publication preparation)
-
-- 任意同意型PostHog計測、SETTINGS → CREDITSの切替・著作権表記、外部送信説明を追加。
-- PostHog共通プロジェクトの公開用設定を追加。`app_name=ccc` と `edition=free` を付与し、同意後の許可イベントに限定。
-- ゲームエンジン、音源、保存形式は変更なし。
-
 ## Ver.2.0 (release candidate)
 
 Ver.1.9.1のゲームエンジンを基盤として、以下のUI・音響・操作機能を追加・改善。

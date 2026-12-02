@@ -34,10 +34,6 @@ GitHub Pagesで公開されたサイトを開いてプレイしてください�
 - 保存はブラウザ内。複数タブでの同時プレイは非対応です。ローカル版から公開版へのデータ移行はEXPORT DATA → IMPORT DATAを利用してください。
 - 課金、換金、実際の賭け金、オンライン対人対戦、アカウント登録はありません。
 
-## アクセス解析（PostHog）
-
-同意後のみアクセス解析を行います。SETTINGS → CREDITS → ANALYTICSで変更できます。未設定時は通信しません。`analytics-config.js` に既存の blacksmith-tombokiri 共通プロジェクトの公開用トークンと米国ホストを設定済みです。イベントは `app_name=ccc`、`edition=free` で識別します（個人用APIキーは絶対に記載しないでください）。詳細は [DEPLOY.md](DEPLOY.md) を参照してください。
-
 ## 利用条件・クレジット
 
 - [利用条件・プライバシー](terms.html)
@@ -49,5 +45,3 @@ GitHub Pagesで公開されたサイトを開いてプレイしてください�
 ## 不具合報告
 
 リポジトリのIssuesに、端末・OS・ブラウザ・種目・再現手順を記載してください。セーブJSONや個人情報、抽出音源は投稿しないでください。
-
-© 2026 blacksmith-tombokiri. All Rights Reserved.
