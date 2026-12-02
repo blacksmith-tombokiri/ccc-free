@@ -11,7 +11,7 @@
   const pending = [];
   const allowed = () => configured && choice === 'allow';
   const safeProps = p => {
-    const out = {app_name:'ccc',edition:'free',app_version:'2.0'};
+    const out = {app_name:'ccc',edition:'free',app_version:'1.0'};
     for (const k of ['variant','mode','length']) if (typeof p?.[k] === 'string' && /^[A-Za-z0-9_ -]{1,40}$/.test(p[k])) out[k] = p[k];
     return out;
   };
@@ -48,7 +48,7 @@
       capture_exceptions:false, capture_performance:false, capture_web_vitals:false, enable_heatmaps:false, disable_external_dependency_loading:true,
       before_send(event) {
         if (!allowed() || !event || (event.event !== '$pageview' && !events.has(event.event))) return null;
-        return {...event,properties:{...event.properties,app_name:'ccc',edition:'free',app_version:'2.0'}};
+        return {...event,properties:{...event.properties,app_name:'ccc',edition:'free',app_version:'1.0'}};
       },
       advanced_disable_feature_flags:true, advanced_disable_decide:true, opt_in_site_apps:false,
       persistence:'localStorage', respect_dnt:true,

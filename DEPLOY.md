@@ -1,7 +1,7 @@
-# CCC Free Play Ver.2.0 公開手順
+# CCC Free Play Ver.1.0 公開手順
 
 1. 既存の blacksmith-tombokiri 共通プロジェクト（Default project、ID 690612）を利用する。Project token と米国 API host は照合・設定済み。個人用APIキーは使用しない。
-2. `analytics-config.js` をそのまま使用する。HTTPS上でのみ計測が有効。イベント属性 `app_name=ccc`、`edition=free`、`app_version=2.0` を用いる。
+2. `analytics-config.js` をそのまま使用する。HTTPS上でのみ計測が有効。イベント属性 `app_name=ccc`、`edition=free`、`app_version=1.0` を用いる。
 3. 共通プロジェクトの設定は他アプリに影響するため変更しない。CCC側で自動収集・録画等を無効化し、同意後の許可イベントのみ送信する。保持期間・プライバシー設定は公開前に確認する。
 4. https://github.com/blacksmith-tombokiri/ccc-free にファイル一式を登録。ZIP自体ではなく展開したファイルをルートに置く。`.nojekyll` を忘れない。既存の音源ライセンスを公開前に確認する。
 5. GitHub Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save。
