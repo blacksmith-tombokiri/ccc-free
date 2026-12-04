@@ -1,6 +1,6 @@
 /* CCC only. Increment RELEASE for every deployed game/asset change. */
 'use strict';
-const RELEASE = '1.0-pwa.2';
+const RELEASE = '1.0-pwa.3';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'ccc-free:' + BASE.pathname + ':';
 const CACHE = PREFIX + RELEASE;

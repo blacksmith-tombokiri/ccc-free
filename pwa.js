@@ -18,6 +18,28 @@
     document.head.appendChild(meta);
   }
 
+  // Match poker-size 5:7 on the common HOME mark, without altering letter shapes.
+  function fitHomeCards() {
+    const mark = document.querySelector('#home .ccc-classic-mark');
+    if (!mark) return;
+    const cards = Array.from(mark.querySelectorAll('g[transform]')).filter(g =>
+      g.querySelector('rect[width="82"][height="104"]') && g.querySelector('.ccc-classic-letter'));
+    if (cards.length !== 3) return;
+    const width = 104 * 5 / 7, inset = (82 - width) / 2;
+    for (const card of cards) {
+      const rects = card.querySelectorAll('rect');
+      const corners = card.querySelector('path');
+      rects[0].setAttribute('x', inset);
+      rects[0].setAttribute('width', width);
+      rects[1].setAttribute('x', inset + 6);
+      rects[1].setAttribute('width', width - 12);
+      const left = 12 + inset, right = 70 - inset;
+      corners.setAttribute('d', 'M'+left+' 13h18M'+left+' 13v10M'+right+' 13h-18M'+right+' 13v10M'+left+' 91h18M'+left+' 91v-10M'+right+' 91h-18M'+right+' 91v-10');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitHomeCards, {once:true});
+  else fitHomeCards();
+
   // HOME-only install entry. Never prompt automatically or touch saved games.
   if (window.isSecureContext) {
     const standalone = window.matchMedia('(display-mode: standalone)');
