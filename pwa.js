@@ -40,6 +40,46 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitHomeCards, {once:true});
   else fitHomeCards();
 
+  // Compact the settled Double Board result on short landscape screens.
+  const showdownStyle = document.createElement('style');
+  showdownStyle.id = 'ccc-double-board-showdown-compact';
+  showdownStyle.textContent = `
+@media (orientation:landscape) and (max-width:1000px) and (max-height:540px){
+  /* Settled double-board only; keep early cues and live betting untouched. */
+  .live-app #live.settled:has(#table .double-board) #table .poker-table.double-board{
+    row-gap:1px;
+    --board-card:clamp(20px,6.6dvh,28px);
+    --board-plate-width:22px;--board-plate-height:25px;--board-plate-font:17px;--board-plate-gap:5px;
+  }
+  .live-app #live.settled:has(#table .double-board) #table .table-center{gap:1px;padding-top:0}
+  .live-app #live.settled:has(#table .double-board) #table .poker-seat{padding-block:2px;row-gap:1px}
+  .live-app #live.settled:has(#table .double-board) #table .seat-left-top,
+  .live-app #live.settled:has(#table .double-board) #table .seat-right-top,
+  .live-app #live.settled:has(#table .double-board) #table .seat-left-bottom,
+  .live-app #live.settled:has(#table .double-board) #table .seat-right-bottom{margin-block:0}
+  .live-app #live.settled:has(#table .double-board) #table .pot{gap:2px}
+  .live-app #live.settled:has(#table .double-board) #table .pot strong{font-size:17px}
+  .live-app #live.settled:has(#table .double-board) #table .street{font-size:9px;line-height:1.05}
+  .live-app:has(#live:not([hidden]).settled #table .double-board) #live.settled:has(#result:not([hidden]) .hand-winner-banner) #actions:has(>.waiting:only-child){
+    min-height:0;align-items:center;padding:0;margin:0;line-height:1.1
+  }
+  .live-app #live.settled:has(#table .double-board):has(#result:not([hidden]) .hand-winner-banner) #actions>.waiting:only-child{font-size:11px;line-height:1.1}
+  .live-app #live.settled:has(#table .double-board):has(#result:not([hidden]) .hand-winner-banner):has(#actions>.waiting:only-child) #progress{display:none}
+  .live-app #live.settled:has(#table .double-board):has(#result:not([hidden]) .hand-winner-banner) #result{margin-top:1px}
+  .live-app #live.settled:has(#table .double-board) #result .hand-winner-banner{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 7px;padding:3px 6px
+  }
+  .live-app #live.settled:has(#table .double-board) #result .hand-winner-banner h2{font-size:clamp(11px,1.9vw,15px);line-height:1.1;margin:0}
+  .live-app #live.settled:has(#table .double-board) #result .hand-winner-banner p,
+  .live-app #live.settled:has(#table .double-board) #result .winner-kicker{font-size:10px;line-height:1.1;margin:0}
+  .live-app #live.settled:has(#table .double-board) #result .fx-scoop-list{grid-column:1/-1;margin:0;gap:2px}
+}
+@media (orientation:landscape) and (max-width:1000px) and (max-height:350px){
+  .live-app #live.settled:has(#table .double-board) #table .poker-table.double-board{--board-card:20px;--hero-card:24px}
+}
+`;
+  document.head.appendChild(showdownStyle);
+
   // HOME-only install entry. Never prompt automatically or touch saved games.
   if (window.isSecureContext) {
     const standalone = window.matchMedia('(display-mode: standalone)');
