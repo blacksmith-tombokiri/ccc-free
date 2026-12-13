@@ -12,6 +12,7 @@ import * as presentationController from './presentation-controller.mjs';
 import * as menuSave from './menu-save.mjs';
 import * as modSoundEngine from './sound-engine.mjs';
 import * as modGuideController from './guide-controller.mjs';
+import { QuickGuideController } from './quick-guide-controller.mjs';
 import * as modCpuProfileController from './cpu-profile-controller.mjs';
 import * as modGameBalance from '../engine/game-balance.mjs';
 
@@ -39,6 +40,7 @@ const menu = new menuSave.MenuSave(c);
 const audio = new modSoundEngine.SoundEngine();
 menu.audio = audio;
 c.sound = audio;
+menu.quickGuide = new QuickGuideController(menu);
 const guide = new modGuideController.GuideController(menu);
 const profiles = new modCpuProfileController.CPUProfileController(menu);
 function equityLabel(e, id) {
@@ -778,13 +780,14 @@ const rotateGate = $('mobile-rotate-gate');
 function refreshRotateGate() {
   const portrait = narrow();
   document.documentElement.classList.toggle('mobile-portrait', portrait);
-  if (portrait && !rotateGate.open) {
+  const gateNeeded = portrait && !menu.quickGuide.isOpen;
+  if (gateNeeded && !rotateGate.open) {
     try {
       rotateGate.showModal();
     } catch {
       rotateGate.setAttribute('open', '');
     }
-  } else if (!portrait && rotateGate.open) {
+  } else if (!gateNeeded && rotateGate.open) {
     try {
       rotateGate.close();
     } catch {
@@ -794,6 +797,7 @@ function refreshRotateGate() {
 }
 rotateGate.addEventListener('cancel', (e) => e.preventDefault());
 window.addEventListener('resize', refreshRotateGate);
+window.addEventListener('quick-guide-closed', refreshRotateGate);
 function refreshVisibleHeight() {
   const v = window.visualViewport;
   document.documentElement.style.setProperty(

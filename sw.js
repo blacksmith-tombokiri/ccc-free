@@ -1,6 +1,6 @@
 /* CCC only. Increment RELEASE for every deployed game/asset change. */
 'use strict';
-const RELEASE = '1.0-pwa.7';
+const RELEASE = '1.0-pwa.8';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'ccc-free:' + BASE.pathname + ':';
 const CACHE = PREFIX + RELEASE;
@@ -47,6 +47,9 @@ const ASSETS = [
   'ui/guide-content.mjs',
   'ui/guide-controller.mjs',
   'ui/guide-renderer.mjs',
+  'ui/quick-guide-content.mjs',
+  'ui/quick-guide-renderer.mjs',
+  'ui/quick-guide-controller.mjs',
   'ui/interaction-guard.mjs',
   'ui/live-app.mjs',
   'ui/menu-save.mjs',
@@ -74,6 +77,7 @@ const ASSETS = [
   'css/seats-profiles.css',
   'css/settings.css',
   'css/showdown.css',
+  'css/quick-guide.css',
   'css/sound-home.css',
   'css/table.css',
   'css/theme.css',
