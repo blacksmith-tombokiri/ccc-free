@@ -4364,7 +4364,7 @@ exports.decideDoubleBoard = decideDoubleBoard;
 const E = require("./poker-core.mjs");
 const plo_policy_mjs_1 = require("./plo-policy.mjs");
 const five_card_policy_mjs_1 = require("./five-card-policy.mjs");
-exports.DOUBLE_BOARD_POLICY_VERSION = '0.1';
+exports.DOUBLE_BOARD_POLICY_VERSION = '0.1.1';
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 function doubleBoardFeatures(h, boards) {
     if (![4, 5].includes(h.length) || boards.length !== 2 || boards[0].length !== boards[1].length || boards.some(b => b.length < 3 || b.length > 5))
@@ -4395,17 +4395,39 @@ function decideDoubleBoard(v, e, ctx, o, rng) {
     const roll = rng();
     if (!Number.isFinite(roll) || roll < 0 || roll >= 1)
         throw new RangeError('Invalid rng');
-    const analysis = { policy: v.variantId, ...f, boardShares: shares, scoopRate: scoop, zeroShareRate: zero, quarterOrLessPositiveRate: quarter, jointBoardRates: e.jointBoardRates ?? null, oneWay, bothWays, relative, edge, adjusted, closed, fiveCardCaution: fiveCaution, spr: ctx.effectiveStack / Math.max(1, v.pot) };
+    // DBBP-only personality signal. Preserve zero for standard and bound jitter.
+    const styleAggression = clamp(o.aggression * (o.aggression < -.035 ? 1.40 : 1.75), -.15, .15);
+    const noUpsideHU = ctx.opponents === 1 && locked && lo <= .02;
+    const analysis = { dbbpPersonalityRevision: 1, styleAggression, noUpsideHU, policy: v.variantId, ...f, boardShares: shares, scoopRate: scoop, zeroShareRate: zero, quarterOrLessPositiveRate: quarter, jointBoardRates: e.jointBoardRates ?? null, oneWay, bothWays, relative, edge, adjusted, closed, fiveCardCaution: fiveCaution, spr: ctx.effectiveStack / Math.max(1, v.pot) };
     const result = (type, reason, kind = 'value') => ({ action: type === 'raise_to' ? (0, plo_policy_mjs_1.ploRaiseTarget)(v, range, f, kind, ctx) : { type }, reason: 'db_' + reason, analysis });
+    // Two exclusive river nuts: no random passivity. Respect the legal PL range.
+    if (f.lockedBoardCount === 2) {
+        if (range && activeOpp > 0) {
+            const raw = call ? v.currentBet + v.pot + ctx.call : p.streetContribution + .75 * v.pot;
+            return { action: { type: 'raise_to', target: clamp(Math.round(raw), range.minTarget, range.maxTarget) }, reason: 'db_locked_both_value', analysis };
+        }
+        if (call) return result('call', 'locked_both_call');
+        if (check) return result('check', 'locked_both_check');
+    }
     if (closed && (!range || ctx.call >= p.stack || activeOpp === 0))
         return edge >= 0 ? result('call', 'closed_call_ev') : result('fold', 'closed_fold_ev');
     // A locked half has real value, especially multiway; don't apply a blanket one-way penalty.
-    const valueScore = relative + .12 * scoop + .025 * f.nutBoardCount + .025 * Number(bothWays) - .06 * quarter - .04 * Number(oneWay && !locked) - .5 * fiveCaution + o.aggression;
-    const value = range && valueScore > (call ? .19 : .12) && (!call || adjusted > .035) && (bothWays || locked || scoop >= .16 || relative > .25);
+    const valueBase = relative + .12 * scoop + .025 * f.nutBoardCount + .025 * Number(bothWays) - .06 * quarter - .04 * Number(oneWay && !locked) - .5 * fiveCaution;
+    const valueThreshold = call ? .19 : .12;
+    // Only amplify personality when both boards offer credible upside.
+    // A weak second board must not become a raise merely due to personality.
+    const styleEligible = bothWays || (hi >= .60 && lo >= .20) || (scoop >= .16 && lo >= .15);
+    const valueAggression = styleEligible ? styleAggression : o.aggression;
+    const valueScore = valueBase + valueAggression;
+    const value = range && !noUpsideHU && relative > 0 && valueScore > valueThreshold && (!call || adjusted > .035) && (bothWays || locked || scoop >= .16 || relative > .25);
+    analysis.styleEligible = styleEligible;
+    analysis.valueScore = valueScore;
+    analysis.valueThreshold = valueThreshold;
     const canPressure = range && !range.shortAllInOnly && !hasAllIn && activeOpp > 0;
-    const semi = canPressure && v.street !== 'River' && ctx.opponents <= 2 && f.drawBoardCount >= 1 && (bothWays || f.nutBoardCount >= 1) && relative > -.035 && (!call || adjusted > .025) && roll < clamp(.18 + o.aggression, .02, .42);
+    const semiAggression = styleEligible && (f.drawBoardCount === 2 || (f.nutBoardCount >= 1 && lo >= .20)) ? styleAggression : o.aggression;
+    const semi = canPressure && v.street !== 'River' && ctx.opponents <= 2 && !noUpsideHU && f.drawBoardCount >= 1 && (bothWays || f.nutBoardCount >= 1) && relative > -.035 && (!call || adjusted > .025) && roll < clamp(.18 + semiAggression, .02, .42);
     const bluff = canPressure && !call && ctx.opponents === 1 && f.boards.every(b => b.loneAceFlushBlocker && !b.isNuts) && relative < .01 && roll < o.bluffRate * .25;
-    if (value && roll < clamp((call ? .50 : .72) + o.aggression, .1, .95))
+    if (value && roll < clamp((call ? .50 : .72) + valueAggression, .1, .95))
         return result('raise_to', 'value');
     if (semi)
         return result('raise_to', 'semi_bluff', 'semi_bluff');

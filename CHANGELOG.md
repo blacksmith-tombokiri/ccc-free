@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Ver.1.0 (DBBP CPU personality tuning)
+
+- 4 Card / 5 Card Double Board Bomb PotのCPU判断を検証済みの調整版に更新。両面確定ナッツのバリュー、片面確定時の無益な攻撃抑制、両面の勝ち目がある局面での性格差を改善。
+- DBBPの攻撃性補正倍率はパッシブ型のみ1.40、その他は1.75。2シード計21,600配牌で比較検証済み。
+- 他7種目、保存形式、UIは変更なし。PWAキャッシュ更新（1.0-pwa.5）。
+
 ## Ver.1.0 (UI typography correction)
 
 - SETTINGS文字階層Ver.1.1を適用。SOUND専用ラベルは内蔵Jost・白、PC 16px／モバイル13px。
