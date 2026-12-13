@@ -9,6 +9,7 @@
       content="9種類のポーカーと9人のライバル。PC・スマートフォン横画面対応の無料CPU対戦ポーカーゲーム。現金・換金なし。"
     />
     <meta name="theme-color" content="#101820" />
+    <meta id="ccc-build-version" name="ccc-build-version" content="1.0-pwa.9" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
     <!-- Cormorant_Garamond font license
@@ -701,6 +702,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </p>
           </section>
           <section class="setting-group" data-setting-panel="data">
+            <h2>APP UPDATE</h2>
+            <div id="app-update-panel">
+              <dl><dt>CURRENT VERSION</dt><dd id="app-update-current">1.0-pwa.9</dd><dt>LATEST VERSION</dt><dd id="app-update-latest">—</dd></dl>
+              <div class="app-update-actions"><button id="app-update-check" type="button" disabled>CHECK FOR UPDATE</button><button id="app-update-now" type="button" disabled>UPDATE NOW</button></div>
+              <p id="app-update-status" class="muted" role="status">CHECK FOR UPDATEで最新版を確認できます。</p>
+              <p id="app-update-home-only" class="muted" hidden>更新はHOMEからSETTINGSを開いて実行してください。</p>
+            </div>
             <h2>DATA MANAGEMENT</h2>
             <p id="backup-summary" class="muted"></p>
             <button id="export-data">EXPORT DATA</button><button id="import-data">IMPORT DATA</button
@@ -823,6 +831,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <small id="effective"></small>
       </section>
     </main>
+    <dialog id="app-update-dialog" aria-labelledby="app-update-title">
+      <h2 id="app-update-title">APP UPDATE</h2>
+      <p id="app-update-dialog-status" role="status">更新を適用しています…</p>
+      <button id="app-update-reload" type="button" hidden>RELOAD</button>
+    </dialog>
     <dialog id="quick-guide-dialog" aria-labelledby="qg-title">
       <header><div class="qg-heading"><h2 id="qg-title">QUICK GUIDE</h2><div id="qg-variant"></div></div><button id="qg-skip" type="button">SKIP</button><button id="qg-close" type="button" aria-label="閉じる">✕</button></header>
       <div id="qg-body" aria-live="polite"></div>

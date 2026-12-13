@@ -116,6 +116,7 @@ class MenuSave {
     try {
       this.audio?.screen(screen, this.from);
     } catch {}
+    this.appUpdate?.refresh();
   }
   showResult(fromLive = false) {
     const d = this.repo.data;
