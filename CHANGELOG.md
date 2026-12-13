@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## APP UPDATE
+
+- SETTINGS / DATA に現在・最新ビルド、CHECK FOR UPDATE、UPDATE NOWを追加。HOMEからのみ適用、別のCCC画面がある場合は拒否。セーブ・CPU・解析は未変更。PWA 1.0-pwa.9。
+- 今後は sw.js RELEASE と index.html の ccc-build-version（初期表示を含む）を同時に更新する。
+
 ## QUICK GUIDE Ver.1.0
 
 - 全9種目35ページの初回ミニガイド、手動再閲覧、自動表示設定・リセットを追加。

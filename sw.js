@@ -1,6 +1,6 @@
 /* CCC only. Increment RELEASE for every deployed game/asset change. */
 'use strict';
-const RELEASE = '1.0-pwa.8';
+const RELEASE = '1.0-pwa.9';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'ccc-free:' + BASE.pathname + ':';
 const CACHE = PREFIX + RELEASE;
@@ -37,6 +37,7 @@ const ASSETS = [
   'cpu/plo-policy.mjs',
   'cpu/range-candidate.mjs',
   'cpu/stack-pressure-policy.mjs',
+  'ui/app-update.mjs',
   'ui/basic-actions.mjs',
   'ui/bet-controller.mjs',
   'ui/card-renderer.mjs',
@@ -205,7 +206,23 @@ self.addEventListener('install', event => {
       throw err;
     }
   })());
-  // No skipWaiting: let open game windows finish before activating.
+  // No automatic skipWaiting: let open game windows finish before activating.
+});
+// Only the explicit HOME update can request activation. Other CCC clients must close.
+self.addEventListener('message', event => {
+  const port=event.ports[0], source=event.source, data=event.data;
+  if(!port||!source?.id||!source.url?.startsWith(BASE.href))return;
+  if(data?.type==='CCC_GET_RELEASE'){port.postMessage({release:RELEASE});return;}
+  if(data?.type!=='CCC_ACTIVATE_UPDATE'||data.release!==RELEASE)return;
+  event.waitUntil((async()=>{
+    try{
+      const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+      const own=windows.filter(client=>client.url.startsWith(BASE.href));
+      if(own.length!==1||own[0].id!==source.id){port.postMessage({ok:false,reason:'other-clients'});return;}
+      await self.skipWaiting();
+      port.postMessage({ok:true});
+    }catch{port.postMessage({ok:false,reason:'activation-failed'});}
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
