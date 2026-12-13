@@ -221,6 +221,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <link rel="stylesheet" href="css/details.css" />
     <link rel="stylesheet" href="css/settings.css" />
     <link rel="stylesheet" href="css/showdown.css" />
+    <link rel="stylesheet" href="css/quick-guide.css" />
     <script type="module" src="ui/live-app.mjs"></script>
     <script src="analytics-config.js" defer></script>
     <script src="analytics.js" defer></script>
@@ -561,6 +562,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <option>FAST</option>
               </select></label
             ><label>FAST AFTER FOLD <input type="checkbox" id="settings-foldfast" /></label>
+            <h2>GUIDE</h2>
+            <label>QUICK GUIDE <input type="checkbox" id="quick-guide-auto" checked /></label>
+            <p class="muted">未確認の種目を開始する前に表示します。</p>
+            <p>GUIDE PROGRESS <span id="quick-guide-progress"></span></p>
+            <div id="quick-guide-status-list" aria-label="種目別ガイド確認状況"></div>
+            <button id="quick-guide-reset" type="button">RESET QUICK GUIDE</button>
           </section>
           <section class="setting-group" data-setting-panel="display">
             <h2>DISPLAY &amp; PERFORMANCE</h2>
@@ -788,6 +795,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           >GAME
           <select id="guide-variant" aria-label="ガイド種目"></select
         ></label>
+        <button id="guide-quick" type="button" hidden>QUICK GUIDE</button>
         <div id="guide-body"></div>
       </section>
       <p class="rotate" id="rotate" hidden>端末を横向きにしてください。横向きに戻してから再開できます。</p>
@@ -815,6 +823,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <small id="effective"></small>
       </section>
     </main>
+    <dialog id="quick-guide-dialog" aria-labelledby="qg-title">
+      <header><div class="qg-heading"><h2 id="qg-title">QUICK GUIDE</h2><div id="qg-variant"></div></div><button id="qg-skip" type="button">SKIP</button><button id="qg-close" type="button" aria-label="閉じる">✕</button></header>
+      <div id="qg-body" aria-live="polite"></div>
+      <nav id="qg-pages" aria-label="ガイドページ"></nav>
+      <footer><button id="qg-back" type="button">BACK</button><span id="qg-count"></span><button id="qg-next" type="button">NEXT</button></footer>
+    </dialog>
     <dialog id="mobile-game-menu" aria-labelledby="mobile-menu-title">
       <div class="mobile-menu-heading">
         <h2 id="mobile-menu-title">GAME MENU</h2>

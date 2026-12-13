@@ -277,14 +277,13 @@ class MenuSave {
     this.replaceApproval = null;
     this.show('home');
   }
-  start() {
+  start(guideApproved = false) {
     if (this.screen !== 'setup' || this.repo.conflict) return;
     if (this.repo.resumable && this.replaceApproval !== this.replacementKey()) {
       this.replaceApproval = null;
       this.show('replace-confirm');
       return;
     }
-    this.replaceApproval = null;
     if (this.repo.invalid || this.repo.conflict) {
       this.status(
         '保存データに問題があります。SETTINGSから有効なバックアップをインポートしてください。',
@@ -292,6 +291,9 @@ class MenuSave {
       );
       return;
     }
+    if (this.quickGuide?.isOpen) return;
+    if (!guideApproved && this.quickGuide?.beforeStart($('variant').value, () => this.start(true))) return;
+    this.replaceApproval = null;
     const replaced = this.repo.resumable ? this.repo.data.activeSession : null;
     this.pending = null;
     this.savedKey = null;

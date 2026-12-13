@@ -18,6 +18,9 @@ class GuideController {
       };
     $('guide-variant').onchange = () => this.draw();
     $('guide-back').onclick = () => this.close();
+    $('guide-quick').onclick = () => {
+      if (menu.screen === 'guide' && this.category === 'variants') menu.quickGuide.open($('guide-variant').value);
+    };
     $('home-guide').onclick = () => this.open('home', 'basic');
     $('setup-guide').onclick = () => this.open('setup', 'variants', $('variant').value);
     $('table-guide').onclick = () =>
@@ -30,7 +33,7 @@ class GuideController {
       );
     $('records-guide').onclick = () => this.open('records', 'modes');
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.menu.screen === 'guide') {
+      if (e.key === 'Escape' && this.menu.screen === 'guide' && !menu.quickGuide.isOpen) {
         e.preventDefault();
         this.close();
       }
@@ -38,6 +41,7 @@ class GuideController {
   }
   draw(top = false) {
     $('guide-variant-row').hidden = this.category !== 'variants';
+    $('guide-quick').hidden = this.category !== 'variants';
     for (const b of document.querySelectorAll('[data-guide-category]'))
       b.setAttribute('aria-pressed', String(b.dataset.guideCategory === this.category));
     $('guide-body').innerHTML = render(this.category, $('guide-variant').value);
