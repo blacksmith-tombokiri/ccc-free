@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## Ver.1.0 + Showdown UI Ver.1.1（モジュール統合・未公開）
+
+- 公開席の縦方向配置、HAND DETAILS の全公開ハンド・ボード・勝因・区分別配当を移植。
+- Big O / DBBP のテーブル上の混合強調を停止し、HAND DETAILS に個別表示。
+- ゲームエンジン・CPU・保存形式は変更なし。PWA キャッシュを 1.0-pwa.7 に更新。
+
+## Ver.1.0 モジュール分離（未公開）
+
+- 音源、画像、フォント、CSS、JavaScript を外部化。PWA キャッシュを 1.0-pwa.6 に更新。
+- ゲーム進行、CPU 戦略、画面を分離し、本番と共通のセッションを使う Node.js ベンチマークと旧版セーブの回帰テストを追加。
+- ゲーム仕様、CPU 戦略、乱数、保存形式は従来のまま。起動と検証は DEVELOPMENT.md を参照。
+
 ## Ver.1.0 (DBBP CPU personality tuning)
 
 - 4 Card / 5 Card Double Board Bomb PotのCPU判断を検証済みの調整版に更新。両面確定ナッツのバリュー、片面確定時の無益な攻撃抑制、両面の勝ち目がある局面での性格差を改善。

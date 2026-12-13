@@ -1,0 +1,128 @@
+/* STEP 8G: native selection menus may ignore OpenType numeral features. Jost has lining numerals by default. */
+select,
+select option,
+select optgroup,
+.live-app select,
+.live-app select option,
+.live-app select optgroup,
+.live-app #toolbar select {
+  font-family: var(--font-numeric);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#analytics-consent {
+  max-width: min(460px, 90vw);
+  max-height: 85dvh;
+  overflow: auto;
+  background: #172638;
+  color: #f1eee7;
+  border: 1px solid #a58c59;
+  border-radius: 10px;
+  padding: 20px;
+}
+#analytics-consent::backdrop {
+  background: #000a;
+}
+#analytics-consent h2 {
+  color: #e5ca8a;
+  margin-top: 0;
+}
+#analytics-consent a,
+#analytics-panel a {
+  color: #e5ca8a;
+}
+#analytics-consent button {
+  padding: 10px;
+  margin: 4px 0;
+  width: 100%;
+  background: #263b4b;
+  color: #fff;
+  border: 1px solid #a58c59;
+  border-radius: 6px;
+}
+#analytics-panel .ccc-copyright {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  margin: 6px 0 0;
+}
+
+/* SETTINGS hierarchy 1.1. Scoped after all legacy styles. */
+#settings > h1 {
+  font-family: var(--font-display) !important;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  color: #e5ca8a !important;
+}
+#settings .setting-group > h2 {
+  font-family: var(--font-display) !important;
+  font-size: 23px !important;
+  font-weight: 700 !important;
+  color: #e5ca8a !important;
+}
+#settings .setting-group label:not(.sound-check),
+#settings #sound-controls .sound-label {
+  font-family: var(--font-numeric) !important;
+  font-size: 16px !important;
+  color: #ffffff !important;
+  letter-spacing: normal !important;
+}
+#settings button,
+#settings select,
+#settings select option,
+#settings #sound-controls .sound-value,
+#settings #sound-controls .sound-check,
+#settings #sound-controls .sound-check span {
+  font-family: var(--font-numeric) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: #d8dddf !important;
+}
+#settings .setting-group p.muted,
+#settings #sound-status,
+#settings #data-message {
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #a6adb5 !important;
+}
+#settings #analytics-panel .ccc-copyright,
+#settings #analytics-panel .ccc-release-version {
+  font-family: var(--font-body) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: #8b929a !important;
+  text-align: center;
+  margin: 6px 0 0;
+}
+@media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px),
+  (orientation: portrait) and (max-width: 600px) {
+  #settings > h1 {
+    font-size: 22px !important;
+  }
+  #settings .setting-group > h2 {
+    font-size: 16px !important;
+  }
+  #settings .setting-group label:not(.sound-check),
+  #settings #sound-controls .sound-label {
+    font-size: 13px !important;
+  }
+  #settings button,
+  #settings select,
+  #settings select option,
+  #settings #sound-controls .sound-value,
+  #settings #sound-controls .sound-check,
+  #settings #sound-controls .sound-check span {
+    font-size: 13px !important;
+  }
+  #settings .setting-group p.muted,
+  #settings #sound-status,
+  #settings #data-message {
+    font-size: 11px !important;
+  }
+}
+
+#audio-terms a {
+  color: #e5ca8a;
+}

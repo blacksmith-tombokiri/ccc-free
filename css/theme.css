@@ -1,0 +1,497 @@
+/* STEP 5A typography; superseded by STEP 5F */
+
+:root {
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-game: 'CCC Cormorant', Georgia, var(--font-body);
+  font-family: var(--font-body);
+}
+/* Distinct display face for game controls, labels and figures, not prose. */
+.live-app button,
+.live-app select,
+.live-app .amount input,
+.live-app h1,
+.live-app h2,
+.live-app h3,
+.live-app h4,
+.brand-kicker,
+.brand-sub,
+.live-header > b,
+.hud,
+.seat-name,
+.seat-stack,
+.personality,
+.seat-action,
+.pot,
+.street,
+.board-line small,
+.table-status,
+.public-equity,
+.rec-grid strong,
+.rec-hero,
+.rec-table th,
+.rec-table td:not(:first-child),
+.rec-rank,
+.rec-chart text,
+.cpu-tile strong,
+.cpu-tile small,
+.cpu-profile-tendency,
+.cpu-profile-extremes b,
+.cpu-opponent button,
+.fx-scoop-label,
+.cue-panel strong,
+.cue-chip,
+.winner-kicker,
+.award-row b,
+.ach-row strong,
+.history-item strong {
+  font-family: var(--font-game);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.live-app button {
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+.live-app h1,
+.live-app h2,
+.live-app h3,
+.live-app h4 {
+  font-weight: 700;
+}
+#home .home-brand h1 {
+  font-family: var(--font-game);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.025em;
+  text-shadow:
+    0 2px 0 #7e9bb4,
+    0 5px 15px #97bbdd35;
+}
+.brand-kicker {
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.brand-sub {
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+#home > button {
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  font-size: 16px;
+}
+.live-app #play,
+.live-app #start {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.live-app .seat-profile,
+.seat-name,
+.seat-stack,
+.pot strong {
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+.live-app .seat-profile {
+  letter-spacing: 0.01em;
+}
+.seat-stack,
+.pot strong,
+.public-equity,
+.rec-grid strong,
+.rec-hero strong,
+.cpu-profile-extremes strong {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+}
+.live-app .actions button {
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+.rec-hero b,
+.hand-winner-banner h2,
+.cue-allin .cue-panel strong,
+.cue-allin-action .cue-panel strong,
+.fx-scoop-label {
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.045em;
+}
+.rec-hero strong {
+  font-style: italic;
+  letter-spacing: 0.025em;
+}
+.cpu-profile-layout .cpu-profile-identity h2 {
+  font-weight: 700;
+  letter-spacing: 0.065em;
+}
+.cpu-profile-layout .cpu-profile-tendency {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+/* Long Japanese instructions and small dense table elements keep their old metrics. */
+.cpu-profile-description,
+.cpu-note,
+.muted,
+.guide-page p,
+.guide-page li,
+.settings-page p,
+.setup p,
+.save-status,
+.card,
+.card-fallback,
+.rec-table td:first-child {
+  font-family: var(--font-body);
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .live-app .seat-name,
+  .live-app .seat-stack,
+  .live-app .seat-profile,
+  .live-app .actions button,
+  .hud,
+  .pot,
+  .table-status,
+  .seat-action,
+  .personality {
+    letter-spacing: 0;
+  }
+  .live-app .actions button {
+    line-height: 1.1;
+  }
+  .live-app .seat-profile {
+    line-height: 1.05;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #home > button {
+    font-size: 13px;
+    letter-spacing: 0.045em;
+  }
+  .brand-sub {
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-width: 500px) and (orientation: portrait) {
+  #home > button {
+    font-size: 13px;
+    letter-spacing: 0.035em;
+  }
+}
+
+/* 5C: visual-only controls, no change to action geometry or event handlers. */
+:root {
+  --ui-blue-top: #344e68;
+  --ui-blue-bottom: #172a40;
+  --ui-blue-line: #7890a6;
+  --ui-gold-top: #ffe5a0;
+  --ui-gold-bottom: #bd9344;
+}
+.live-app
+  button:where(
+    :not(.cpu-tile):not(.seat-profile):not(.card):not([data-discard-index]):not(.history-item):not(
+        .cpu-opponent button
+      )
+  ) {
+  background: linear-gradient(180deg, var(--ui-blue-top), var(--ui-blue-bottom));
+  border-color: var(--ui-blue-line);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 #ffffff28,
+    inset 0 -2px 0 #07101b65,
+    0 2px 3px #0003;
+  text-shadow: 0 1px 2px #0008;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    box-shadow 0.12s;
+}
+.live-app
+  button:where(
+    :not(.cpu-tile):not(.seat-profile):not(.card):not([data-discard-index]):not(.history-item):not(
+        .cpu-opponent button
+      )
+  ):not(:disabled):hover {
+  border-color: #adc9df;
+  box-shadow:
+    inset 0 1px 0 #ffffff40,
+    inset 0 0 0 1px #b3d6f120,
+    0 0 9px #91bad32e;
+}
+.live-app
+  button:where(
+    :not(.cpu-tile):not(.seat-profile):not(.card):not([data-discard-index]):not(.history-item):not(
+        .cpu-opponent button
+      )
+  ):not(:disabled):active {
+  box-shadow: inset 0 2px 6px #0009;
+  filter: brightness(0.88);
+}
+.live-app button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+.live-app button:focus-visible {
+  outline: 2px solid #ffe5a0;
+  outline-offset: 2px;
+}
+.live-app #play,
+.live-app #start,
+.live-app #result-again,
+.live-app #replace-yes {
+  background: linear-gradient(180deg, var(--ui-gold-top), #e8c478 48%, var(--ui-gold-bottom));
+  border-color: #f0dca7;
+  color: #152132;
+  text-shadow: 0 1px 0 #ffffff65;
+  font-weight: 800;
+}
+.live-app #play:not(:disabled):hover,
+.live-app #start:not(:disabled):hover,
+.live-app #result-again:not(:disabled):hover,
+.live-app #replace-yes:not(:disabled):hover {
+  background: linear-gradient(180deg, #fff1c9, #dcb56b);
+  border-color: #fff2c3;
+}
+.live-app .actions .fold,
+.live-app .actions .fold:not(:disabled):hover {
+  background: linear-gradient(180deg, #91535e, #542b37);
+  border-color: #b77e87;
+}
+.live-app .actions .passive button:not(.fold),
+.live-app .actions .passive button:not(.fold):not(:disabled):hover {
+  background: linear-gradient(180deg, #367769, #20473e);
+  border-color: #76af9f;
+}
+.live-app .actions .raise,
+.live-app .actions .raise:not(:disabled):hover {
+  background: linear-gradient(180deg, #4279a9, #234a72);
+  border-color: #83abd0;
+}
+.live-app .presets button[aria-pressed='true'],
+.live-app .guide-nav button[aria-pressed='true'] {
+  background: linear-gradient(180deg, #3a5571, #24394e);
+  border-color: #e5ca8a;
+  color: #ffe6a4;
+  box-shadow: inset 0 0 0 1px #e5ca8a30;
+}
+/* HOME: an embedded image of the approved logo, with icon-led menu. */
+#home {
+  width: min(800px, 100%);
+  max-width: 800px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 26px;
+  margin: clamp(10px, 4vh, 32px) auto;
+  background: linear-gradient(160deg, #172b43, #0c1524 55%, #142337);
+  border-color: #627b94;
+  box-shadow:
+    0 12px 40px #0006,
+    inset 0 1px 0 #ffffff12;
+  border-radius: 8px;
+}
+#home .home-brand {
+  padding: 0 0 12px;
+  margin: 0;
+  border-bottom: 1px solid #6e7b8855;
+  min-width: 0;
+}
+#home .home-brand .ccc-logo-heading {
+  margin: 0;
+  font-size: 0;
+  line-height: 0;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.ccc-title-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 720px;
+  margin: auto;
+  border-radius: 3px;
+}
+#home .brand-sub {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #b9cce2;
+  letter-spacing: 0.21em;
+  line-height: 1.3;
+}
+.home-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+#home .home-menu > button {
+  min-width: 0;
+  min-height: 46px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px 15px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#home .home-menu > button::before {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 2px;
+  background: #b0c7dd70;
+  pointer-events: none;
+}
+#home .home-menu > #play::before {
+  background: #58461e90;
+}
+#home .home-menu > #play,
+#home .home-menu > #continue {
+  grid-column: auto;
+  min-height: 58px;
+  font-size: 19px;
+  letter-spacing: 0.09em;
+}
+#home .home-menu > #last-result-button,
+#home .home-menu > #continue-summary,
+#home .home-menu > #home-settings {
+  grid-column: 1/-1;
+}
+#home .home-menu > #continue-summary {
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+  margin: 0;
+}
+.menu-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.menu-arrow {
+  margin-left: auto;
+  font-size: 24px;
+  line-height: 0.8;
+  opacity: 0.72;
+  flex: none;
+}
+#home > small {
+  padding: 0;
+  font-size: 10px;
+  color: #a4b7cb;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #home {
+    padding: 12px;
+    gap: 10px;
+    margin: 10px auto;
+  }
+  #home .home-menu > button {
+    min-height: 44px;
+    font-size: 12px;
+    padding: 8px;
+    gap: 7px;
+    letter-spacing: 0.015em;
+  }
+  #home .home-menu > #play,
+  #home .home-menu > #continue {
+    font-size: 16px;
+    min-height: 50px;
+  }
+  .menu-icon {
+    width: 17px;
+    height: 17px;
+  }
+  .menu-arrow {
+    font-size: 18px;
+  }
+  #home .brand-sub {
+    font-size: 9px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #home {
+    width: min(900px, 100%);
+    max-width: 900px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    padding: 10px;
+    gap: 9px;
+    margin: 4px auto;
+  }
+  #home .home-brand {
+    grid-column: 1;
+    padding: 0;
+    border: 0;
+  }
+  #home .home-menu {
+    grid-column: 2;
+    gap: 5px;
+  }
+  #home .home-menu > button {
+    min-height: 34px;
+    font-size: 11px;
+    padding: 5px 7px;
+    gap: 5px;
+    letter-spacing: 0.025em;
+  }
+  #home .home-menu > #play,
+  #home .home-menu > #continue {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .menu-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .menu-arrow {
+    font-size: 18px;
+  }
+  #home .brand-sub {
+    font-size: 9px;
+    margin-top: 6px;
+  }
+  #home > small {
+    grid-column: 1/-1;
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-app button {
+    transition: none !important;
+  }
+}
+:root[data-effects='false'] .live-app button,
+:root[data-eco='true'] .live-app button {
+  transition: none !important;
+}
+
+/* STEP 5C-2: static backdrop only; embedded from approved concept art. */
+body:has(#live:not([hidden]) .poker-table, #last-result:not([hidden])) {
+  background-color: #081220;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(8, 18, 32, 0.43) 0%,
+      rgba(8, 18, 32, 0.2) 38%,
+      rgba(8, 18, 32, 0.46) 64%,
+      #081220 100%
+    ),
+    url('../assets/backgrounds/night-lounge.webp');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size:
+    100% 100%,
+    100% auto;
+  background-attachment: fixed;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  body:has(#live:not([hidden]) .poker-table, #last-result:not([hidden])) {
+    background-size:
+      100% 100%,
+      auto 55%;
+  }
+}

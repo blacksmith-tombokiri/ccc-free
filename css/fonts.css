@@ -1,0 +1,227 @@
+@font-face {
+  font-family: 'CCC Cormorant';
+  src: url(../assets/fonts/cormorant.woff2) format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CCC Cormorant';
+  src: url(../assets/fonts/cormorant-italic.woff2) format('woff2');
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CCC Jost';
+  src: url(../assets/fonts/jost.woff2) format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CCC Jost';
+  src: url(../assets/fonts/jost-italic.woff2) format('woff2');
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* STEP 5F: Private Lounge typography. Local WOFF2 files. */
+:root {
+  --font-display: 'CCC Cormorant', Georgia, var(--font-body);
+  --font-numeric: 'CCC Jost', var(--font-body);
+  --font-game: var(--font-display);
+}
+/* Club signage and menu typography */
+.live-app h1,
+.live-app h2,
+.live-app h3,
+.live-app h4,
+.live-app button,
+.live-app select,
+.brand-kicker,
+.brand-sub,
+.live-header > b,
+.seat-name,
+.live-app .seat-profile,
+.cpu-tile strong,
+.cpu-opponent button,
+.ach-medal-info strong,
+.result-hero-copy b,
+.rec-hero b {
+  font-family: var(--font-display);
+}
+.live-app h1,
+.live-app h2,
+.live-app h3,
+.live-app h4,
+.result-hero-copy b {
+  font-weight: 700;
+}
+#home .home-menu > button,
+.live-app .seat-profile,
+.seat-name,
+.cpu-tile strong,
+.cpu-opponent button,
+.ach-medal-info strong {
+  font-weight: 600;
+}
+#home .home-menu > #play {
+  font-weight: 700;
+}
+#home .home-menu > button {
+  font-size: 17px;
+  line-height: 1.13;
+  letter-spacing: 0.065em;
+}
+#home .home-menu > #play,
+#home .home-menu > #continue {
+  font-size: 22px;
+  letter-spacing: 0.075em;
+}
+#home .brand-sub {
+  font-size: 13px;
+  font-weight: 600;
+}
+#home .home-brand .ccc-logo-heading {
+  position: relative;
+  max-width: 720px;
+  margin: auto;
+  container-type: inline-size;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 71%, #10284e 0%, #050d25 53%, #020719 82%);
+  border-radius: 3px;
+  overflow: hidden;
+}
+#home .ccc-title-logo {
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 67.5%,
+    transparent 70%,
+    transparent 83%,
+    #000 87%,
+    #000 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 67.5%,
+    transparent 70%,
+    transparent 83%,
+    #000 87%,
+    #000 100%
+  );
+}
+#home .ccc-logo-wordmark {
+  position: absolute;
+  left: 1%;
+  right: 1%;
+  top: 69%;
+  height: 16%;
+  display: flex;
+  display: block;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 5.65cqw;
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  color: #fff6e5;
+  text-shadow: 0 2px 3px #000;
+  pointer-events: none;
+}
+#home .ccc-logo-wordmark em {
+  color: #f1cb72;
+  font-style: inherit;
+}
+/* Functional information: numerical values, action buttons, and dense table labels. */
+.live-app .actions button,
+.live-app .actions input,
+.live-app .amount input,
+.live-app #toolbar button,
+.live-app #toolbar select,
+.hud,
+.seat-stack,
+.seat-action,
+.pot,
+.street,
+.board-line small,
+.table-status,
+.public-equity,
+.rec-grid strong,
+.rec-table th,
+.rec-table td,
+.rec-rank,
+.rec-chart text,
+.cpu-profile-extremes strong,
+.cue-chip,
+.award-row b,
+.history-item strong,
+.result-hero-value,
+.result-goal-label strong,
+.result-goal-label small,
+.result-target-legend,
+.rec-hero strong,
+#progress,
+#effective,
+.discard-panel span,
+.refill,
+.refund,
+.position-badge {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.result-hero-value strong,
+.rec-hero strong {
+  font-style: normal;
+  font-weight: 700;
+}
+.live-app .actions button {
+  font-weight: 700;
+}
+.hud strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+/* CPU names remain display typography; preserve Japanese prose and original playing-card assets. */
+.cpu-profile-description,
+.cpu-note,
+.muted:not(.result-target-legend),
+.guide-page p,
+.guide-page li,
+.settings-page p,
+.setup p,
+.save-status,
+.card,
+.card-fallback {
+  font-family: var(--font-body);
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #home .home-menu > button {
+    font-size: 13px;
+    letter-spacing: 0.015em;
+  }
+  #home .home-menu > #play,
+  #home .home-menu > #continue {
+    font-size: 17px;
+  }
+  #home .brand-sub {
+    font-size: 10px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #home .home-menu > button {
+    font-size: 12px;
+    letter-spacing: 0.025em;
+  }
+  #home .home-menu > #play,
+  #home .home-menu > #continue {
+    font-size: 15px;
+  }
+  #home .brand-sub {
+    font-size: 10px;
+  }
+}

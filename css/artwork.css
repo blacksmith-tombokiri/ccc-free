@@ -1,0 +1,1375 @@
+:root {
+  --asset-avatars-amber: url('../assets/avatars/amber.webp');
+}
+.art-avatars-amber {
+  background-image: var(--asset-avatars-amber);
+}
+:root {
+  --asset-avatars-diamond: url('../assets/avatars/diamond.webp');
+}
+.art-avatars-diamond {
+  background-image: var(--asset-avatars-diamond);
+}
+:root {
+  --asset-avatars-emerald: url('../assets/avatars/emerald.webp');
+}
+.art-avatars-emerald {
+  background-image: var(--asset-avatars-emerald);
+}
+:root {
+  --asset-avatars-jade: url('../assets/avatars/jade.webp');
+}
+.art-avatars-jade {
+  background-image: var(--asset-avatars-jade);
+}
+:root {
+  --asset-avatars-mask: url('../assets/avatars/mask.svg');
+}
+.art-avatars-mask {
+  background-image: var(--asset-avatars-mask);
+}
+:root {
+  --asset-avatars-onyx: url('../assets/avatars/onyx.webp');
+}
+.art-avatars-onyx {
+  background-image: var(--asset-avatars-onyx);
+}
+:root {
+  --asset-avatars-opal: url('../assets/avatars/opal.webp');
+}
+.art-avatars-opal {
+  background-image: var(--asset-avatars-opal);
+}
+:root {
+  --asset-avatars-ruby: url('../assets/avatars/ruby.webp');
+}
+.art-avatars-ruby {
+  background-image: var(--asset-avatars-ruby);
+}
+:root {
+  --asset-avatars-sapphire: url('../assets/avatars/sapphire.webp');
+}
+.art-avatars-sapphire {
+  background-image: var(--asset-avatars-sapphire);
+}
+:root {
+  --asset-avatars-topaz: url('../assets/avatars/topaz.webp');
+}
+.art-avatars-topaz {
+  background-image: var(--asset-avatars-topaz);
+}
+:root {
+  --asset-profiles-amber: url('../assets/profiles/amber.webp');
+}
+.art-profiles-amber {
+  background-image: var(--asset-profiles-amber);
+}
+:root {
+  --asset-profiles-diamond: url('../assets/profiles/diamond.webp');
+}
+.art-profiles-diamond {
+  background-image: var(--asset-profiles-diamond);
+}
+:root {
+  --asset-profiles-emerald: url('../assets/profiles/emerald.webp');
+}
+.art-profiles-emerald {
+  background-image: var(--asset-profiles-emerald);
+}
+:root {
+  --asset-profiles-jade: url('../assets/profiles/jade.webp');
+}
+.art-profiles-jade {
+  background-image: var(--asset-profiles-jade);
+}
+:root {
+  --asset-profiles-onyx: url('../assets/profiles/onyx.webp');
+}
+.art-profiles-onyx {
+  background-image: var(--asset-profiles-onyx);
+}
+:root {
+  --asset-profiles-opal: url('../assets/profiles/opal.webp');
+}
+.art-profiles-opal {
+  background-image: var(--asset-profiles-opal);
+}
+:root {
+  --asset-profiles-ruby: url('../assets/profiles/ruby.webp');
+}
+.art-profiles-ruby {
+  background-image: var(--asset-profiles-ruby);
+}
+:root {
+  --asset-profiles-sapphire: url('../assets/profiles/sapphire.webp');
+}
+.art-profiles-sapphire {
+  background-image: var(--asset-profiles-sapphire);
+}
+:root {
+  --asset-profiles-topaz: url('../assets/profiles/topaz.webp');
+}
+.art-profiles-topaz {
+  background-image: var(--asset-profiles-topaz);
+}
+:root {
+  --asset-cards-2c: url('../assets/cards/2c.svg');
+}
+.card[data-card='2c'] {
+  --card-image: var(--asset-cards-2c);
+}
+:root {
+  --asset-cards-2d: url('../assets/cards/2d.svg');
+}
+.card[data-card='2d'] {
+  --card-image: var(--asset-cards-2d);
+}
+:root {
+  --asset-cards-2h: url('../assets/cards/2h.svg');
+}
+.card[data-card='2h'] {
+  --card-image: var(--asset-cards-2h);
+}
+:root {
+  --asset-cards-2s: url('../assets/cards/2s.svg');
+}
+.card[data-card='2s'] {
+  --card-image: var(--asset-cards-2s);
+}
+:root {
+  --asset-cards-3c: url('../assets/cards/3c.svg');
+}
+.card[data-card='3c'] {
+  --card-image: var(--asset-cards-3c);
+}
+:root {
+  --asset-cards-3d: url('../assets/cards/3d.svg');
+}
+.card[data-card='3d'] {
+  --card-image: var(--asset-cards-3d);
+}
+:root {
+  --asset-cards-3h: url('../assets/cards/3h.svg');
+}
+.card[data-card='3h'] {
+  --card-image: var(--asset-cards-3h);
+}
+:root {
+  --asset-cards-3s: url('../assets/cards/3s.svg');
+}
+.card[data-card='3s'] {
+  --card-image: var(--asset-cards-3s);
+}
+:root {
+  --asset-cards-4c: url('../assets/cards/4c.svg');
+}
+.card[data-card='4c'] {
+  --card-image: var(--asset-cards-4c);
+}
+:root {
+  --asset-cards-4d: url('../assets/cards/4d.svg');
+}
+.card[data-card='4d'] {
+  --card-image: var(--asset-cards-4d);
+}
+:root {
+  --asset-cards-4h: url('../assets/cards/4h.svg');
+}
+.card[data-card='4h'] {
+  --card-image: var(--asset-cards-4h);
+}
+:root {
+  --asset-cards-4s: url('../assets/cards/4s.svg');
+}
+.card[data-card='4s'] {
+  --card-image: var(--asset-cards-4s);
+}
+:root {
+  --asset-cards-5c: url('../assets/cards/5c.svg');
+}
+.card[data-card='5c'] {
+  --card-image: var(--asset-cards-5c);
+}
+:root {
+  --asset-cards-5d: url('../assets/cards/5d.svg');
+}
+.card[data-card='5d'] {
+  --card-image: var(--asset-cards-5d);
+}
+:root {
+  --asset-cards-5h: url('../assets/cards/5h.svg');
+}
+.card[data-card='5h'] {
+  --card-image: var(--asset-cards-5h);
+}
+:root {
+  --asset-cards-5s: url('../assets/cards/5s.svg');
+}
+.card[data-card='5s'] {
+  --card-image: var(--asset-cards-5s);
+}
+:root {
+  --asset-cards-6c: url('../assets/cards/6c.svg');
+}
+.card[data-card='6c'] {
+  --card-image: var(--asset-cards-6c);
+}
+:root {
+  --asset-cards-6d: url('../assets/cards/6d.svg');
+}
+.card[data-card='6d'] {
+  --card-image: var(--asset-cards-6d);
+}
+:root {
+  --asset-cards-6h: url('../assets/cards/6h.svg');
+}
+.card[data-card='6h'] {
+  --card-image: var(--asset-cards-6h);
+}
+:root {
+  --asset-cards-6s: url('../assets/cards/6s.svg');
+}
+.card[data-card='6s'] {
+  --card-image: var(--asset-cards-6s);
+}
+:root {
+  --asset-cards-7c: url('../assets/cards/7c.svg');
+}
+.card[data-card='7c'] {
+  --card-image: var(--asset-cards-7c);
+}
+:root {
+  --asset-cards-7d: url('../assets/cards/7d.svg');
+}
+.card[data-card='7d'] {
+  --card-image: var(--asset-cards-7d);
+}
+:root {
+  --asset-cards-7h: url('../assets/cards/7h.svg');
+}
+.card[data-card='7h'] {
+  --card-image: var(--asset-cards-7h);
+}
+:root {
+  --asset-cards-7s: url('../assets/cards/7s.svg');
+}
+.card[data-card='7s'] {
+  --card-image: var(--asset-cards-7s);
+}
+:root {
+  --asset-cards-8c: url('../assets/cards/8c.svg');
+}
+.card[data-card='8c'] {
+  --card-image: var(--asset-cards-8c);
+}
+:root {
+  --asset-cards-8d: url('../assets/cards/8d.svg');
+}
+.card[data-card='8d'] {
+  --card-image: var(--asset-cards-8d);
+}
+:root {
+  --asset-cards-8h: url('../assets/cards/8h.svg');
+}
+.card[data-card='8h'] {
+  --card-image: var(--asset-cards-8h);
+}
+:root {
+  --asset-cards-8s: url('../assets/cards/8s.svg');
+}
+.card[data-card='8s'] {
+  --card-image: var(--asset-cards-8s);
+}
+:root {
+  --asset-cards-9c: url('../assets/cards/9c.svg');
+}
+.card[data-card='9c'] {
+  --card-image: var(--asset-cards-9c);
+}
+:root {
+  --asset-cards-9d: url('../assets/cards/9d.svg');
+}
+.card[data-card='9d'] {
+  --card-image: var(--asset-cards-9d);
+}
+:root {
+  --asset-cards-9h: url('../assets/cards/9h.svg');
+}
+.card[data-card='9h'] {
+  --card-image: var(--asset-cards-9h);
+}
+:root {
+  --asset-cards-9s: url('../assets/cards/9s.svg');
+}
+.card[data-card='9s'] {
+  --card-image: var(--asset-cards-9s);
+}
+:root {
+  --asset-cards-Ac: url('../assets/cards/Ac.svg');
+}
+.card[data-card='Ac'] {
+  --card-image: var(--asset-cards-Ac);
+}
+:root {
+  --asset-cards-Ad: url('../assets/cards/Ad.svg');
+}
+.card[data-card='Ad'] {
+  --card-image: var(--asset-cards-Ad);
+}
+:root {
+  --asset-cards-Ah: url('../assets/cards/Ah.svg');
+}
+.card[data-card='Ah'] {
+  --card-image: var(--asset-cards-Ah);
+}
+:root {
+  --asset-cards-As: url('../assets/cards/As.svg');
+}
+.card[data-card='As'] {
+  --card-image: var(--asset-cards-As);
+}
+:root {
+  --asset-cards-Jc: url('../assets/cards/Jc.svg');
+}
+.card[data-card='Jc'] {
+  --card-image: var(--asset-cards-Jc);
+}
+:root {
+  --asset-cards-Jd: url('../assets/cards/Jd.svg');
+}
+.card[data-card='Jd'] {
+  --card-image: var(--asset-cards-Jd);
+}
+:root {
+  --asset-cards-Jh: url('../assets/cards/Jh.svg');
+}
+.card[data-card='Jh'] {
+  --card-image: var(--asset-cards-Jh);
+}
+:root {
+  --asset-cards-Js: url('../assets/cards/Js.svg');
+}
+.card[data-card='Js'] {
+  --card-image: var(--asset-cards-Js);
+}
+:root {
+  --asset-cards-Kc: url('../assets/cards/Kc.svg');
+}
+.card[data-card='Kc'] {
+  --card-image: var(--asset-cards-Kc);
+}
+:root {
+  --asset-cards-Kd: url('../assets/cards/Kd.svg');
+}
+.card[data-card='Kd'] {
+  --card-image: var(--asset-cards-Kd);
+}
+:root {
+  --asset-cards-Kh: url('../assets/cards/Kh.svg');
+}
+.card[data-card='Kh'] {
+  --card-image: var(--asset-cards-Kh);
+}
+:root {
+  --asset-cards-Ks: url('../assets/cards/Ks.svg');
+}
+.card[data-card='Ks'] {
+  --card-image: var(--asset-cards-Ks);
+}
+:root {
+  --asset-cards-Qc: url('../assets/cards/Qc.svg');
+}
+.card[data-card='Qc'] {
+  --card-image: var(--asset-cards-Qc);
+}
+:root {
+  --asset-cards-Qd: url('../assets/cards/Qd.svg');
+}
+.card[data-card='Qd'] {
+  --card-image: var(--asset-cards-Qd);
+}
+:root {
+  --asset-cards-Qh: url('../assets/cards/Qh.svg');
+}
+.card[data-card='Qh'] {
+  --card-image: var(--asset-cards-Qh);
+}
+:root {
+  --asset-cards-Qs: url('../assets/cards/Qs.svg');
+}
+.card[data-card='Qs'] {
+  --card-image: var(--asset-cards-Qs);
+}
+:root {
+  --asset-cards-Tc: url('../assets/cards/Tc.svg');
+}
+.card[data-card='Tc'] {
+  --card-image: var(--asset-cards-Tc);
+}
+:root {
+  --asset-cards-Td: url('../assets/cards/Td.svg');
+}
+.card[data-card='Td'] {
+  --card-image: var(--asset-cards-Td);
+}
+:root {
+  --asset-cards-Th: url('../assets/cards/Th.svg');
+}
+.card[data-card='Th'] {
+  --card-image: var(--asset-cards-Th);
+}
+:root {
+  --asset-cards-Ts: url('../assets/cards/Ts.svg');
+}
+.card[data-card='Ts'] {
+  --card-image: var(--asset-cards-Ts);
+}
+:root {
+  --asset-cards-back: url('../assets/cards/back.svg');
+}
+.card[data-card='back'] {
+  --card-image: var(--asset-cards-back);
+}
+:root {
+  --asset-cards-empty: url('../assets/cards/empty.svg');
+}
+.card[data-card='empty'] {
+  --card-image: var(--asset-cards-empty);
+}
+:root {
+  --asset-chips-1: url('../assets/chips/1.svg');
+}
+.chip[data-denom='1'] {
+  background-image: var(--asset-chips-1);
+}
+:root {
+  --asset-chips-100: url('../assets/chips/100.svg');
+}
+.chip[data-denom='100'] {
+  background-image: var(--asset-chips-100);
+}
+:root {
+  --asset-chips-1000: url('../assets/chips/1000.svg');
+}
+.chip[data-denom='1000'] {
+  background-image: var(--asset-chips-1000);
+}
+:root {
+  --asset-chips-10000: url('../assets/chips/10000.svg');
+}
+.chip[data-denom='10000'] {
+  background-image: var(--asset-chips-10000);
+}
+:root {
+  --asset-chips-25: url('../assets/chips/25.svg');
+}
+.chip[data-denom='25'] {
+  background-image: var(--asset-chips-25);
+}
+:root {
+  --asset-chips-5: url('../assets/chips/5.svg');
+}
+.chip[data-denom='5'] {
+  background-image: var(--asset-chips-5);
+}
+:root {
+  --asset-chips-500: url('../assets/chips/500.svg');
+}
+.chip[data-denom='500'] {
+  background-image: var(--asset-chips-500);
+}
+:root {
+  --asset-chips-5000: url('../assets/chips/5000.svg');
+}
+.chip[data-denom='5000'] {
+  background-image: var(--asset-chips-5000);
+}
+:root {
+  --asset-markers-dealer: url('../assets/markers/dealer.svg');
+}
+:root {
+  --asset-table-midnight-blue: url('../assets/table/midnight-blue.svg');
+}
+/* CCC 2.0: presentation-only skin, no game logic or save schema changes. */
+:root {
+  --bg: #101820;
+  --panel: #202c38;
+  --line: #455667;
+  --muted: #b6c2cc;
+  --gold: #e5ca8a;
+  --gold-strong: #f2db9e;
+  --felt: #214865;
+  --felt-dark: #193b56;
+  --ink: #f1f4f7;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+body {
+  background: radial-gradient(ellipse at 50% 0%, #1c2d3c 0, #101820 70%);
+  min-height: 100dvh;
+}
+.live-app {
+  max-width: 1240px;
+}
+.live-header {
+  padding: 6px 0;
+  border-bottom: 1px solid #344555;
+}
+.live-header > b {
+  color: #f4f6f9;
+  letter-spacing: 0.12em;
+}
+.live-header > b small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.live-app button {
+  background: #2b3c4b;
+  border: 1px solid #536575;
+  border-radius: 7px;
+  transition: background 0.12s;
+  color: #f4f6f9;
+}
+.live-app button:not(:disabled):hover {
+  background: #3a5064;
+}
+.live-app .fold {
+  background: #673642;
+  border-color: #a46a78;
+}
+.live-app .raise {
+  background: #285a84;
+  border-color: #7199bd;
+}
+.live-app .passive button:not(.fold) {
+  background: #285b50;
+  border-color: #679b8e;
+}
+.live-app #play,
+.live-app #start {
+  background: #d9bc79;
+  color: #17202a;
+  border-color: #e9d09b;
+  font-weight: 800;
+}
+.live-app #play:hover,
+.live-app #start:hover {
+  background: #f0d8a1;
+}
+.live-app button:focus-visible,
+.live-app input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #e5ca8a;
+  outline-offset: 2px;
+}
+select {
+  background: #17232e;
+  color: #f4f6f9;
+  border-color: #566a7b;
+}
+h1 {
+  letter-spacing: 0.045em;
+  color: #f3f5f7;
+}
+small,
+.muted {
+  color: var(--muted);
+}
+.setup,
+.records-page,
+.guide-page,
+.settings-page {
+  background: #202c38;
+  border-color: #455667;
+  box-shadow: 0 12px 40px #0003;
+  border-radius: 12px;
+}
+.rec-section,
+.guide-section,
+.setting-group {
+  background: #17232e;
+  border-color: #455667;
+}
+.rec-grid > div {
+  padding: 8px;
+  background: #202c38;
+  border-radius: 6px;
+  min-width: 0;
+}
+.rec-grid strong {
+  color: #f1f4f7;
+}
+.rec-hero {
+  border-bottom: 1px solid #455667;
+}
+.guide-head {
+  border-bottom: 1px solid #455667;
+  padding-bottom: 8px;
+}
+.guide-nav button[aria-pressed='true'] {
+  background: #314b64;
+}
+.ach-row.earned {
+  background: #e5ca8a08;
+}
+.history-row {
+  border-color: #455667;
+}
+#home {
+  max-width: 650px;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 24px;
+  margin: 4vh auto;
+}
+.home-brand {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 20px 8px 18px;
+  border-bottom: 1px solid #455667;
+  margin-bottom: 8px;
+}
+.brand-kicker {
+  color: #b6c2cc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+#home .home-brand h1 {
+  font-size: clamp(62px, 12vw, 100px);
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+  color: #f4f6f9;
+  margin: 8px 0;
+}
+#home h1 span {
+  color: #e5ca8a;
+}
+.brand-sub {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #d5e0e9;
+}
+.home-suits {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 20px;
+}
+.home-suits i {
+  font-style: normal;
+  color: #d7dce2;
+}
+.home-suits i:nth-child(2) {
+  color: #ed7782;
+}
+.home-suits i:nth-child(3) {
+  color: #70c592;
+}
+.home-suits i:nth-child(4) {
+  color: #79acf1;
+}
+#home #continue-summary,
+#home > small,
+#home #play {
+  grid-column: 1/-1;
+}
+#home #continue-summary:empty {
+  display: none;
+}
+#home > small {
+  text-align: center;
+  padding-top: 8px;
+  line-height: 1.5;
+}
+.setup label {
+  gap: 12px;
+}
+.setup select {
+  max-width: 70%;
+  min-width: 0;
+}
+.setup h1 {
+  font-size: 23px;
+}
+.settings-page h1,
+.records-page h1,
+.guide-head h1 {
+  font-size: 22px;
+}
+/* Cards are the approved SVG, shared by table, discard, result, cues and guide. */
+.card[data-card] {
+  background: var(--card-image) center/100% 100% no-repeat;
+  border: 0;
+  aspect-ratio: 72/100;
+  position: relative;
+  border-radius: 5%;
+  box-shadow: 0 1px 3px #0005;
+  overflow: hidden;
+}
+.card-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.card[data-card='empty'] {
+  opacity: 0.65;
+  box-shadow: none;
+}
+.card[data-card].card-best {
+  outline: 2px solid var(--gold);
+  outline-offset: 0;
+  box-shadow: 0 0 0 1px #ad904d;
+}
+.card.card-suit-spade {
+  color: #191919;
+}
+.card.card-suit-heart {
+  color: #c53040;
+}
+.card.card-suit-club {
+  color: #218044;
+}
+.card.card-suit-diamond {
+  color: #2464c5;
+}
+.poker-table::before {
+  inset: 4% 2%;
+  border: 0;
+  border-radius: 0;
+  background: var(--asset-table-midnight-blue) center/100% 100% no-repeat;
+  box-shadow: none;
+}
+.poker-seat {
+  background: #182530f5;
+  border: 1px solid #516475;
+  box-shadow: 0 2px 8px #0003;
+  border-radius: 9px;
+  padding: 7px;
+  min-height: 0;
+  gap: 4px;
+}
+.poker-seat.is-you {
+  background: #14202a;
+  border-color: #e5ca8a;
+}
+.poker-seat.is-acting {
+  outline: 2px solid #e5ca8a;
+  outline-offset: 1px;
+}
+.poker-seat.is-winner {
+  background: #244638;
+  border-color: #9bc9aa;
+}
+.poker-seat.is-folded {
+  opacity: 0.57;
+}
+.seat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+}
+.seat-info {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  text-align: left;
+}
+.is-you .seat-info {
+  text-align: center;
+}
+.seat-avatar {
+  width: clamp(34px, 5.2vw, 62px);
+  aspect-ratio: 1;
+  flex: none;
+  background-size: cover;
+  background-position: center;
+  border-radius: 7px;
+  border: 1px solid #6c7d8d;
+}
+.seat-name {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.is-you .seat-name {
+  justify-content: center;
+}
+.live-app .seat-profile {
+  padding: 1px 0;
+  border-bottom: 2px solid var(--cpu-accent);
+  background: transparent;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.live-app .seat-profile:hover {
+  background: #ffffff15;
+}
+.position-badge {
+  background: #394b5b;
+  color: #edf3f8;
+  font-weight: 700;
+  border-radius: 3px;
+}
+.dealer-marker {
+  display: inline-block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  background: var(--asset-markers-dealer) center/contain no-repeat;
+}
+.seat-stack {
+  font-weight: 700;
+  color: #f1f4f7;
+}
+.seat-action {
+  color: #d9c69b;
+}
+.chip-art {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  flex: none;
+  padding-right: 3px;
+}
+.chip {
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  flex: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.chip + .chip {
+  margin-left: -5px;
+}
+.pot .chip {
+  width: 26px;
+  height: 26px;
+}
+.pot .chip + .chip {
+  margin-left: -8px;
+}
+.cue-chip {
+  background: #202c38;
+  border: 1px solid #5d7080;
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.cue-chip .chip {
+  width: 36px;
+  height: 36px;
+}
+.cue-chip .chip + .chip {
+  margin-left: -10px;
+}
+.table-center {
+  min-width: 0;
+}
+.hud {
+  border-bottom: 1px solid #344555;
+}
+.hud strong {
+  color: #f4f6f9;
+}
+.pot strong {
+  color: #fff;
+}
+.board-line small {
+  color: #d1e0ec;
+}
+.table-status {
+  color: #e5ca8a;
+}
+.live-app .poker-table {
+  --cpu-card: clamp(24px, 3vw, 38px);
+  --hero-card: clamp(32px, 4vw, 54px);
+  --board-card: clamp(30px, 4vw, 52px);
+  height: clamp(360px, calc(100dvh - 250px), 550px);
+  min-height: 360px;
+}
+.live-app .settled #table .poker-table {
+  min-height: 360px;
+}
+.double-board .board-cards .card {
+  width: var(--board-card);
+}
+.seat-left-top,
+.seat-right-top {
+  margin-top: 11%;
+}
+.seat-left-bottom,
+.seat-right-bottom {
+  margin-bottom: 11%;
+}
+/* PLAYERS and profile use the approved 3:4 art; table uses square crops. */
+.cpu-catalog {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.live-app .cpu-tile {
+  position: relative;
+  overflow: hidden;
+  background: #17232e;
+  padding: 0 0 10px;
+  border: 1px solid var(--cpu-accent);
+  gap: 5px;
+}
+.cpu-tile .cpu-art {
+  width: 100%;
+  aspect-ratio: 3/4;
+  display: block;
+  background-size: cover;
+  background-position: center;
+}
+.cpu-tile strong,
+.cpu-tile small {
+  padding: 0 10px;
+}
+.cpu-tile strong {
+  font-size: 16px;
+  color: #f4f6f9;
+}
+.cpu-tile small {
+  color: #cbd5df;
+  letter-spacing: 0.05em;
+}
+.cpu-detail {
+  background: #17232e;
+  border-color: var(--cpu-accent);
+}
+.cpu-detail .rec-section {
+  background: #202c38;
+}
+.cpu-profile-header {
+  align-items: center;
+  gap: 18px;
+}
+.cpu-profile-header .cpu-art {
+  width: clamp(110px, 28vw, 230px);
+  aspect-ratio: 3/4;
+  flex: none;
+  border-radius: 8px;
+  background-position: center;
+  background-size: cover;
+  border: 1px solid var(--cpu-accent);
+}
+.cpu-profile-header h2 {
+  color: #fff;
+  font-size: clamp(20px, 4vw, 32px);
+  overflow-wrap: anywhere;
+}
+.cpu-opponent button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #17232e !important;
+}
+.cpu-opponent .cpu-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 5px;
+  background-size: cover;
+  flex: none;
+}
+.cpu-opponent button span:last-child {
+  overflow-wrap: anywhere;
+}
+.cpu-opponent small {
+  flex: none;
+}
+.cpu-catalog .your-tile {
+  padding: 10px;
+}
+.rec-chart {
+  overflow: visible;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .live-header {
+    padding: 1px 0;
+  }
+  .live-app .poker-table,
+  .live-app .settled #table .poker-table {
+    height: clamp(195px, calc(100dvh - 162px), 300px);
+    min-height: 195px;
+    --cpu-card: 20px;
+    --hero-card: 25px;
+    --board-card: 25px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
+    column-gap: 5px;
+  }
+  .poker-seat {
+    padding: 3px;
+    gap: 2px;
+    border-radius: 5px;
+  }
+  .seat-avatar {
+    width: 30px;
+    border-radius: 4px;
+  }
+  .seat-heading {
+    gap: 4px;
+  }
+  .seat-info {
+    gap: 1px;
+  }
+  .seat-name {
+    gap: 2px;
+    line-height: 1.1;
+  }
+  .dealer-marker {
+    width: 14px;
+    height: 14px;
+  }
+  .seat-left-top,
+  .seat-right-top {
+    margin-top: 5%;
+  }
+  .seat-left-bottom,
+  .seat-right-bottom {
+    margin-bottom: 5%;
+  }
+  .seat-top,
+  .seat-you {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    column-gap: 7px;
+    max-width: 100% !important;
+  }
+  .seat-top .seat-action,
+  .seat-you .seat-action,
+  .seat-top .refill,
+  .seat-you .refill {
+    grid-column: 1/-1;
+    min-height: 8px;
+  }
+  .seat-top .hole-cards,
+  .seat-you .hole-cards {
+    justify-content: flex-start;
+  }
+  .seat-top .seat-heading,
+  .seat-you .seat-heading {
+    justify-content: flex-start;
+  }
+  .seat-top .seat-avatar {
+    width: 30px;
+  }
+  .live-app .seat-name,
+  .live-app .seat-stack {
+    font-size: 10px;
+  }
+  .live-app .personality {
+    font-size: 8px;
+    line-height: 1.1;
+  }
+  .live-app .seat-action {
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  .double-board .board-cards .card {
+    width: var(--board-card);
+  }
+  .chip {
+    width: 12px;
+    height: 12px;
+  }
+  .pot .chip {
+    width: 19px;
+    height: 19px;
+  }
+  .pot .chip + .chip {
+    margin-left: -6px;
+  }
+  .board-line small {
+    width: 40px;
+  }
+  .pot {
+    gap: 4px;
+  }
+  .cpu-catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cpu-tile .cpu-art {
+    aspect-ratio: 3/4;
+    max-height: 170px;
+    background-size: cover;
+    background-position: 50% 26%;
+  }
+  .cpu-profile-header .cpu-art {
+    width: 150px;
+  }
+  .setup,
+  #home {
+    margin: 8px auto;
+    padding: 12px;
+    gap: 7px;
+  }
+  .home-brand {
+    padding: 4px;
+    margin-bottom: 0;
+  }
+  .brand-kicker,
+  .brand-sub {
+    font-size: 9px;
+  }
+  #home .home-brand h1 {
+    font-size: 49px;
+    margin: 2px 0;
+  }
+  .home-suits {
+    margin-top: 3px;
+    font-size: 14px;
+  }
+  #home button {
+    min-height: 34px;
+  }
+  .live-app .actions {
+    min-height: 34px;
+    gap: 5px;
+  }
+  .cue-panel {
+    padding: 6px 10px;
+  }
+  .cue-chip .chip {
+    width: 25px;
+    height: 25px;
+  }
+  .cue-allin .cue-cards .card {
+    width: 24px;
+  }
+}
+@media (max-height: 400px) and (orientation: landscape) {
+  .live-app .poker-table,
+  .live-app .settled #table .poker-table {
+    height: clamp(186px, calc(100dvh - 159px), 240px);
+    min-height: 186px;
+    --cpu-card: 19px;
+    --hero-card: 24px;
+    --board-card: 24px;
+  }
+  .seat-avatar {
+    width: 28px;
+  }
+  .seat-top .seat-avatar {
+    width: 28px;
+  }
+  .seat-name {
+    font-size: 10px;
+  }
+  .seat-info {
+    gap: 0;
+  }
+  .seat-action {
+    min-height: 8px;
+  }
+  .pot .chip {
+    width: 16px;
+    height: 16px;
+  }
+  .seat-top,
+  .seat-you {
+    column-gap: 5px;
+  }
+  .table-center {
+    gap: 2px;
+  }
+  .board-line {
+    gap: 3px;
+  }
+  .double-board .board-line {
+    gap: 3px;
+  }
+  .board-line small {
+    width: 34px;
+  }
+  .live-app .actions button {
+    min-height: 32px;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #home {
+    padding: 16px;
+    margin: 2vh auto;
+  }
+  .cpu-catalog {
+    gap: 7px;
+  }
+  .cpu-tile strong {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  .cpu-tile small {
+    font-size: 9px;
+    padding: 0 5px;
+  }
+  .cpu-profile-header {
+    gap: 9px;
+  }
+  .cpu-profile-header .cpu-art {
+    width: 105px;
+  }
+  .cpu-detail {
+    padding: 8px;
+  }
+  .rec-grid {
+    gap: 6px;
+  }
+  .rec-grid > div {
+    padding: 5px;
+  }
+  .records-page,
+  .guide-page,
+  .settings-page {
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-app button {
+    transition: none;
+  }
+}
+/* Fit the actual betting controls inside compact landscape, not just the felt. */
+@media (min-height: 501px) {
+  .live-app .poker-table {
+    height: clamp(360px, calc(100dvh - 300px), 520px);
+    --cpu-card: clamp(24px, 2.8vw, 34px);
+    --hero-card: clamp(32px, 3.8vw, 48px);
+    --board-card: clamp(30px, 3.8vw, 48px);
+  }
+  .seat-avatar {
+    width: clamp(34px, 4.8vw, 54px);
+  }
+  .poker-seat {
+    padding: 6px;
+    gap: 3px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .live-app:has(#live:not([hidden])) #save-status:not(.error) {
+    font-size: 10px;
+    line-height: 1;
+    margin: 0;
+    position: absolute;
+    top: 32px;
+    left: 8px;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .live-app .poker-table,
+  .live-app .settled #table .poker-table {
+    height: clamp(195px, calc(100dvh - 181px), 300px);
+    min-height: 195px;
+  }
+  .live-app .hud {
+    padding: 1px 3px;
+    gap: 8px;
+  }
+  .live-app .hud > div {
+    gap: 1px;
+  }
+  .seat-top,
+  .seat-you {
+    max-width: 310px !important;
+  }
+  .seat-action {
+    min-height: 8px;
+  }
+  .seat-heading {
+    gap: 3px;
+  }
+  .seat-top .seat-action,
+  .seat-you .seat-action {
+    line-height: 1;
+  }
+  .pot strong {
+    font-size: 14px;
+  }
+  .table-center {
+    gap: 1px;
+  }
+  .table-status {
+    line-height: 1.1;
+  }
+  .bet-panel {
+    gap: 1px;
+  }
+  .live-app .actions {
+    gap: 4px;
+  }
+  .bet-meta {
+    line-height: 1;
+  }
+  .live-app .presets button {
+    min-height: 24px;
+  }
+  .live-app .actions button {
+    min-height: 30px;
+  }
+  .live-app #progress {
+    line-height: 1.1;
+  }
+}
+@media (max-height: 400px) and (orientation: landscape) {
+  .live-app .poker-table,
+  .live-app .settled #table .poker-table {
+    height: clamp(195px, calc(100dvh - 181px), 220px);
+    min-height: 195px;
+  }
+  .seat-top,
+  .seat-you {
+    padding: 2px;
+    gap: 1px 5px;
+  }
+  .seat-top .seat-avatar {
+    width: 26px;
+  }
+  .seat-top .seat-info,
+  .seat-you .seat-info {
+    gap: 0;
+  }
+  .seat-top .seat-action,
+  .seat-you .seat-action {
+    min-height: 8px;
+  }
+  .pot .chip {
+    width: 15px;
+    height: 15px;
+  }
+  .table-center {
+    gap: 1px;
+  }
+  .board-line {
+    gap: 2px;
+  }
+}
+@media (max-height: 400px) and (orientation: landscape) {
+  .live-app .poker-table,
+  .live-app .settled #table .poker-table {
+    height: clamp(204px, calc(100dvh - 181px), 220px);
+    min-height: 204px;
+  }
+}

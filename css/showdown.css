@@ -1,0 +1,41 @@
+/* CCC Showdown UI v1.1: display-only. Normal and all-in cue untouched. */
+.live-app #live #table .poker-table.sd-layout {
+  --sd-gap:8px; height:auto; grid-template-rows:auto minmax(min-content,1fr) auto;
+}
+.live-app #live #table .sd-layout > [data-sd-side] {
+  grid-row:1/4; align-self:stretch; display:flex; flex-direction:column;
+  justify-content:space-between; align-items:center; gap:var(--sd-gap);
+  min-width:0; min-height:min-content; padding-block:var(--sd-gap);
+}
+.live-app #live #table .sd-layout > [data-sd-side="left"] {grid-column:1}
+.live-app #live #table .sd-layout > [data-sd-side="right"] {grid-column:3}
+.live-app #live #table .sd-layout > [data-sd-side] > .poker-seat {
+  position:relative; inset:auto; transform:none; margin:0; flex:0 0 auto;
+  align-self:center; min-width:0; max-width:100%;
+}
+.live-app #live #table .sd-layout .sd-revealed .hole-cards {
+  min-width:0; max-width:100%; justify-content:center; flex-wrap:nowrap;
+  gap:min(3px, var(--sd-gap));
+}
+.live-app #live #table .sd-layout .sd-revealed .hole-cards .card {
+  flex-shrink:1; min-width:0; height:auto; aspect-ratio:72/100;
+}
+.live-app #live #table .sd-layout .sd-revealed .seat-action {overflow-wrap:anywhere; min-width:0}
+@media (orientation:landscape) and (max-height:540px) {
+  .live-app #live #table .poker-table.sd-layout {--sd-gap:6px}
+  .live-app #live #table .sd-layout > [data-sd-side] {padding-block:0}
+  .live-app #live #table .sd-layout .sd-revealed .hole-cards {gap:2px}
+}
+@media (orientation:landscape) and (max-height:380px) {
+  .live-app #live #table .poker-table.sd-layout {--sd-gap:4px}
+  .live-app #live #table .sd-layout > [data-sd-side] > .poker-seat {padding:2px;gap:1px}
+}
+/* The existing result modal retains its scroll container and tabs. */
+#hand-details-dialog [data-sd-public] {display:grid;gap:6px;align-content:start}
+#hand-details-dialog [data-sd-player] {border-top:1px solid #425b70;padding-top:5px;display:grid;gap:3px}
+#hand-details-dialog [data-sd-player] header {display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;align-items:center}
+#hand-details-dialog [data-sd-player][data-sd-winner="true"] header {color:#a9dcb8}
+#hand-details-dialog [data-sd-holes],#hand-details-dialog [data-sd-board] {display:flex;gap:2px;min-width:0;justify-content:flex-start}
+#hand-details-dialog [data-sd-holes] .card,#hand-details-dialog [data-sd-board] .card {width:clamp(20px,3.3vw,32px);flex-shrink:1;min-width:0;height:auto;aspect-ratio:72/100}
+#hand-details-dialog [data-sd-reason] {color:#d5e0e9;font-size:12px;overflow-wrap:anywhere;line-height:1.35}
+#hand-details-dialog [data-sd-public] .best-five {flex-wrap:wrap}

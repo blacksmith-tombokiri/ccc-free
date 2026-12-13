@@ -1,0 +1,720 @@
+:root {
+  color-scheme: dark;
+  --bg: #101820;
+  --panel: #202c38;
+  --line: #455667;
+  --muted: #b6c2cc;
+  --gold: #e5ca8a;
+  --gold-strong: #f2db9e;
+  --felt: #214865;
+  --felt-dark: #193b56;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: #f4f8fc;
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.app {
+  max-width: 1280px;
+  margin: auto;
+  padding: 12px 18px;
+  display: grid;
+  gap: 8px;
+}
+.preview-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.preview-bar > div {
+  margin-right: auto;
+}
+.preview-bar b {
+  font-size: 24px;
+  letter-spacing: 0.12em;
+}
+.preview-bar small,
+.preview-notice {
+  color: var(--muted);
+  font-size: 11px;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+select {
+  font: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px;
+  color: #fff;
+  max-width: 260px;
+}
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--gold);
+}
+small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.rotate {
+  display: none;
+}
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 4px 8px;
+}
+.hud > div {
+  display: grid;
+  gap: 2px;
+}
+.hud strong {
+  font-size: 18px;
+}
+.hud-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 12px;
+}
+.table-status {
+  text-align: center;
+  font-weight: 700;
+  color: var(--gold-strong);
+  padding: 5px;
+}
+.table-status span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.hand-winner-banner {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+}
+.hand-winner-banner h2 {
+  margin: 2px;
+  font-size: 18px;
+}
+.hand-winner-banner p {
+  margin: 3px;
+}
+.winner-kicker {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+details {
+  text-align: left;
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+  padding: 4px;
+}
+.pot-detail {
+  border-top: 1px solid var(--line);
+  padding: 8px;
+}
+.pot-detail h3,
+.pot-detail h4 {
+  margin: 4px 0;
+}
+.award-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.award-row b,
+.scoop {
+  color: #b1dfbb;
+}
+.refund,
+.refill {
+  color: var(--gold);
+  font-size: 11px;
+}
+.best-five {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.card-row {
+  display: flex;
+  gap: 3px;
+}
+.best-group {
+  display: grid;
+  gap: 3px;
+}
+
+/* STEP 5C-3: PRE-PLAY ENTRANCE BACKGROUND */
+html,
+body {
+  min-height: 100%;
+}
+body {
+  position: relative;
+  background: #09111a;
+}
+body:not(:has(#live:not([hidden]), #last-result:not([hidden]))) {
+  background-color: #09111a;
+  background-image:
+    linear-gradient(90deg, rgba(5, 8, 13, 0.38), rgba(6, 10, 16, 0.14) 58%, rgba(4, 7, 12, 0.3)),
+    linear-gradient(180deg, rgba(4, 7, 12, 0.12), rgba(4, 7, 12, 0.42)), url(../assets/backgrounds/club.webp);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+#home,
+#setup,
+#settings,
+#last-result,
+#records,
+#session-history,
+#history-result,
+#players,
+#achievements,
+#guide {
+  position: relative;
+  isolation: isolate;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  background-color: rgba(11, 18, 28, 0.76) !important;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+#home {
+  background-image: linear-gradient(
+    160deg,
+    rgba(23, 43, 67, 0.84),
+    rgba(12, 21, 36, 0.78) 55%,
+    rgba(20, 35, 55, 0.84)
+  ) !important;
+}
+#setup,
+#settings,
+#last-result,
+#records,
+#session-history,
+#history-result,
+#players,
+#achievements,
+#guide {
+  padding: 18px 22px;
+  border: 1px solid rgba(135, 162, 184, 0.28);
+  border-radius: 12px;
+}
+#settings .setting-group,
+#records .rec-section,
+#guide-body > section,
+#players-body .player-card,
+#achievements-body .ach-card,
+#last-result-body .rec-section {
+  background: rgba(10, 16, 25, 0.4);
+}
+@media (max-width: 760px) {
+  body:not(:has(#live:not([hidden]), #last-result:not([hidden]))) {
+    background-position: 72% center;
+  }
+  #setup,
+  #settings,
+  #last-result,
+  #records,
+  #session-history,
+  #history-result,
+  #players,
+  #achievements,
+  #guide {
+    padding: 14px 14px;
+  }
+}
+
+/* HEIGHTEN v1.4.9 lines 188–203, 287–299, 347–355: oval felt, card shape,
+   position badge, card-back motif, acting/fold/winner states, adapted to CCC. */
+.poker-table {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 58vh, 600px);
+  min-height: 300px;
+  isolation: isolate;
+  --cpu-card: clamp(19px, 2.7vw, 34px);
+  --hero-card: clamp(30px, 4.2vw, 52px);
+  --board-card: clamp(30px, 4.1vw, 52px);
+}
+.poker-table::before {
+  content: '';
+  position: absolute;
+  inset: 6% 3%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 45%, #4592bc 0, var(--felt) 48%, var(--felt-dark) 100%);
+  border: 8px solid #0d2338;
+  box-shadow: inset 0 0 0 1px #7bafce;
+  z-index: -1;
+}
+.poker-seat {
+  position: absolute;
+  width: 23%;
+  max-width: 218px;
+  min-width: 0;
+  text-align: center;
+  background: #17232e;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 5px;
+  display: grid;
+  gap: 2px;
+  align-content: center;
+  min-height: 72px;
+  z-index: 1;
+}
+.poker-seat.is-you {
+  border-color: var(--gold);
+  width: 34%;
+  max-width: 310px;
+}
+.seat-you {
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.seat-top {
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+.seat-left-top {
+  left: 0;
+  top: 17%;
+}
+.seat-right-top {
+  right: 0;
+  top: 17%;
+}
+.seat-left-bottom {
+  left: 0;
+  bottom: 17%;
+}
+.seat-right-bottom {
+  right: 0;
+  bottom: 17%;
+}
+.seat-name {
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.position-badge {
+  display: inline-block;
+  color: #172018;
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 1px 4px;
+  font-size: 9px;
+}
+.seat-stack {
+  color: #e5eff7;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.personality {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1;
+}
+.personality:empty {
+  display: none;
+}
+.hole-cards,
+.board-cards {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+.card {
+  display: inline-grid;
+  place-items: center;
+  width: var(--cpu-card, 34px);
+  aspect-ratio: 0.72/1;
+  background: #f6f3e8;
+  color: #172018;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  font-family: Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(10px, 1.6vw, 18px);
+  flex: none;
+  box-shadow: 0 2px 4px #0003;
+}
+.card-back {
+  color: var(--gold);
+  background: repeating-linear-gradient(45deg, #234e71 0 4px, #15354f 4px 8px);
+  border-color: #7194af;
+}
+.card-empty {
+  opacity: 0.4;
+  background: transparent;
+  border: 1px dashed #d3e2ee;
+  box-shadow: none;
+}
+.card-red {
+  color: #b63232;
+}
+.card-best {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 1px #aa9154;
+}
+.card-best-mini {
+  width: 29px;
+  font-size: 11px;
+  box-shadow: none;
+}
+.is-you .card {
+  width: var(--hero-card);
+}
+.board-cards .card {
+  width: var(--board-card);
+}
+.poker-seat.is-acting {
+  outline: 2px solid var(--gold);
+}
+.poker-seat.is-folded {
+  opacity: 0.54;
+}
+.poker-seat.is-winner {
+  border-color: #97d3a9;
+  background: #254d4c;
+}
+.poker-seat.is-out {
+  opacity: 0.7;
+  border-style: dashed;
+}
+.seat-action {
+  font-size: 10px;
+  color: var(--gold-strong);
+  min-height: 13px;
+  overflow-wrap: anywhere;
+}
+.table-center {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 5px;
+  text-align: center;
+}
+.pot {
+  display: grid;
+  gap: 0;
+}
+.pot strong {
+  font-size: 23px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.board-line {
+  display: grid;
+  gap: 2px;
+}
+.board-line small,
+.street {
+  font-size: 10px;
+  color: #e0edf8;
+  letter-spacing: 0.06em;
+}
+.double-board .table-center {
+  gap: 3px;
+}
+/* Grid reserves the central lane; no absolute overlap between the two boards and seats. */
+.poker-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: center;
+  --cpu-card: clamp(19px, min(2.7vw, 4.4vh), 34px);
+  --hero-card: clamp(28px, min(4.2vw, 5.8vh), 52px);
+  --board-card: clamp(25px, min(4.1vw, 5.5vh), 52px);
+}
+.poker-seat {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: 100%;
+  justify-self: center;
+  align-self: center;
+}
+.poker-seat.is-you {
+  width: 100%;
+  max-width: 310px;
+}
+.seat-top {
+  grid-column: 2;
+  grid-row: 1;
+}
+.seat-you {
+  grid-column: 2;
+  grid-row: 3;
+}
+.seat-left-top {
+  grid-column: 1;
+  grid-row: 1/3;
+  align-self: start;
+  margin-top: 25%;
+}
+.seat-right-top {
+  grid-column: 3;
+  grid-row: 1/3;
+  align-self: start;
+  margin-top: 25%;
+}
+.seat-left-bottom {
+  grid-column: 1;
+  grid-row: 2/4;
+  align-self: end;
+  margin-bottom: 25%;
+}
+.seat-right-bottom {
+  grid-column: 3;
+  grid-row: 2/4;
+  align-self: end;
+  margin-bottom: 25%;
+}
+.table-center {
+  position: relative;
+  inset: auto;
+  transform: none;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: stretch;
+}
+.board-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.board-line small {
+  width: 48px;
+  text-align: right;
+  flex: none;
+}
+.pot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.board-line small {
+  white-space: nowrap;
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .app {
+    padding: 4px 8px;
+    gap: 2px;
+  }
+  .preview-bar {
+    gap: 6px;
+  }
+  .preview-bar b {
+    font-size: 17px;
+  }
+  .preview-bar small {
+    font-size: 9px;
+  }
+  .preview-bar select {
+    padding: 3px;
+    font-size: 11px;
+    max-width: 190px;
+  }
+  .preview-notice {
+    font-size: 9px;
+  }
+  .hud {
+    padding: 2px 3px;
+  }
+  .hud strong {
+    font-size: 13px;
+  }
+  .hud small,
+  .hud-right {
+    font-size: 10px;
+  }
+  .poker-table {
+    height: clamp(215px, calc(100dvh - 115px), 320px);
+    min-height: 215px;
+    --cpu-card: 18px;
+    --hero-card: 25px;
+    --board-card: 25px;
+  }
+  .poker-seat {
+    padding: 3px 2px;
+    border-radius: 6px;
+    gap: 1px;
+    min-height: 43px;
+  }
+  .seat-name {
+    font-size: 10px;
+  }
+  .seat-stack {
+    font-size: 11px;
+  }
+  .seat-action,
+  .personality {
+    font-size: 9px;
+    min-height: 10px;
+  }
+  .position-badge {
+    font-size: 8px;
+  }
+  .hole-cards,
+  .board-cards {
+    gap: 2px;
+  }
+  .card {
+    font-size: 11px;
+    border-radius: 3px;
+  }
+  .table-center {
+    gap: 2px;
+  }
+  .pot strong {
+    font-size: 16px;
+  }
+  .pot small,
+  .board-line small,
+  .street {
+    font-size: 9px;
+  }
+  .table-status {
+    font-size: 11px;
+    padding: 2px;
+  }
+  .poker-table::before {
+    border-width: 5px;
+  }
+  .seat-left-top,
+  .seat-right-top {
+    top: 13%;
+  }
+  .seat-left-bottom,
+  .seat-right-bottom {
+    bottom: 13%;
+  }
+  .double-board .table-center {
+    gap: 1px;
+  }
+  .double-board .board-line {
+    gap: 1px;
+  }
+  .double-board .board-cards .card {
+    width: 23px;
+  }
+  .hand-winner-banner {
+    padding: 5px;
+  }
+  .hand-winner-banner h2 {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1000px) and (orientation: portrait) {
+  .rotate {
+    display: block;
+    text-align: center;
+    color: var(--gold);
+    padding: 14px;
+  }
+  .app #table,
+  .app #result {
+    display: none;
+  }
+  .preview-bar {
+    align-items: stretch;
+  }
+  .preview-bar select {
+    max-width: 100%;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .poker-table {
+    height: clamp(220px, calc(100dvh - 100px), 335px);
+    min-height: 220px;
+    column-gap: 5px;
+    --cpu-card: 17px;
+    --hero-card: 21px;
+    --board-card: 23px;
+  }
+  .poker-seat {
+    min-height: 0;
+    padding: 2px;
+    gap: 0;
+  }
+  .seat-name,
+  .seat-stack {
+    line-height: 1.1;
+  }
+  .seat-action {
+    line-height: 1.1;
+    min-height: 10px;
+  }
+  .seat-left-top,
+  .seat-right-top,
+  .seat-left-bottom,
+  .seat-right-bottom {
+    inset: auto;
+  }
+  .seat-left-top,
+  .seat-right-top {
+    margin-top: 15%;
+  }
+  .seat-left-bottom,
+  .seat-right-bottom {
+    margin-bottom: 15%;
+  }
+  .board-line small {
+    width: 38px;
+  }
+  .table-center {
+    gap: 1px;
+  }
+  .double-board .board-cards .card {
+    width: 19px;
+  }
+  .double-board .board-line {
+    gap: 3px;
+  }
+  .pot strong {
+    font-size: 15px;
+  }
+  .pot small,
+  .street,
+  .board-line small {
+    line-height: 1.15;
+  }
+  .seat-name .position-badge {
+    padding: 0 3px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .poker-table {
+    height: clamp(215px, calc(100dvh - 110px), 325px);
+  }
+}

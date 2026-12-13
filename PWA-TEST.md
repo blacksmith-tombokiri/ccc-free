@@ -4,7 +4,7 @@
 - No auto-reload or skipWaiting. A new service worker waits until all controlled CCC windows/tabs close.
 - **Release rule:** increment RELEASE in sw.js whenever any app-shell asset changes (including index.html). Deploy all assets together. Do not use force activation mid-game.
 - No PostHog consent, event, or save logic changes. Analytics remains network-dependent; offline event persistence and launch-mode attribution are a later step. External analytics traffic is never handled by the service worker.
-- The original index.html is unchanged; pwa.js is bootstrapped after analytics-config.js (even without consent). Manifest and Apple metadata are inserted dynamically. If installability checks on target browsers fail, move these tags and the deferred pwa.js reference directly into index.html and remove the bootstrap from analytics-config.js.
+- The split application uses external ES modules, CSS, audio, fonts and images. Include the equity worker and css/pwa.css in the cache. pwa.js is bootstrapped by analytics-config.js (even without consent). Manifest and Apple metadata are inserted dynamically. If installability checks on target browsers fail, move these tags and the deferred pwa.js reference directly into index.html and remove the bootstrap from analytics-config.js.
 - Icon PNGs derive from favicon.svg.
 ## Test checklist (HTTPS preview or localhost)
 1. Load online; verify manifest, correct name and 192/512 icons, scope and service worker status in DevTools Application. Confirm all shell files are cached.

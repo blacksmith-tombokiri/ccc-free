@@ -1,0 +1,413 @@
+[hidden] {
+  display: none !important;
+}
+.live-app {
+  gap: 4px;
+}
+.live-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.live-header > b {
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+.live-header > b small {
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.live-header #toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.live-header label {
+  font-size: 11px;
+}
+.live-app button {
+  border: 1px solid #536b80;
+  background: #2b4359;
+  border-radius: 6px;
+  color: #fff;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+.live-app button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.live-app button:focus-visible,
+.live-app input:focus-visible {
+  outline: 2px solid var(--gold);
+}
+.setup {
+  max-width: 440px;
+  margin: 8vh auto;
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.setup label {
+  justify-content: space-between;
+}
+.setup h1,
+.setup p {
+  margin: 0;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  flex-wrap: wrap;
+}
+.passive,
+.aggressive {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.live-app .fold {
+  background: #743f4e;
+}
+.live-app .raise {
+  background: #296f60;
+}
+.amount input {
+  width: 82px;
+  padding: 6px;
+  font: inherit;
+  background: #101820;
+  color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-align: right;
+}
+.amount input[aria-invalid='true'] {
+  border-color: #e09a9a;
+}
+.range-hint {
+  font-size: 10px;
+  white-space: nowrap;
+}
+.waiting {
+  color: var(--muted);
+  font-weight: 700;
+}
+#notice:empty,
+#result:empty,
+#final:empty {
+  display: none;
+}
+#notice {
+  color: #f6b2b2;
+}
+#progress,
+#history,
+#effective {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+#final {
+  padding: 8px;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  margin-top: 4px;
+}
+#effective {
+  display: block;
+}
+.live-app .poker-table {
+  height: clamp(220px, calc(100dvh - 220px), 550px);
+  min-height: 220px;
+}
+.live-app .table-status {
+  padding: 2px;
+}
+.live-app .settled #table .poker-table {
+  height: clamp(220px, calc(100dvh - 300px), 450px);
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .live-app {
+    padding: 3px 7px;
+    gap: 2px;
+  }
+  .live-header > b {
+    font-size: 15px;
+  }
+  .live-header #toolbar {
+    gap: 4px;
+  }
+  .live-header button,
+  .live-header select {
+    font-size: 10px;
+    padding: 3px 6px;
+    min-height: 24px;
+  }
+  .live-header label {
+    font-size: 9px;
+  }
+  .live-app .poker-table,
+  .live-app .settled #table .poker-table {
+    height: clamp(171px, calc(100dvh - 135px), 310px);
+    min-height: 171px;
+    --cpu-card: 16px;
+    --hero-card: 20px;
+    --board-card: 22px;
+  }
+  .live-app .actions {
+    gap: 5px;
+    min-height: 35px;
+  }
+  .live-app .actions button {
+    min-height: 34px;
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+  .live-app .amount input {
+    width: 60px;
+    padding: 4px;
+    font-size: 11px;
+  }
+  .live-app .passive,
+  .live-app .aggressive {
+    gap: 4px;
+  }
+  .range-hint {
+    display: none;
+  }
+  #progress,
+  #history,
+  #effective {
+    font-size: 9px;
+    line-height: 1.1;
+  }
+  #history {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .live-app .seat-name,
+  .live-app .seat-stack {
+    font-size: 10px;
+  }
+  .live-app .seat-action,
+  .live-app .personality {
+    font-size: 8px;
+  }
+  .live-app #result {
+    margin-top: 2px;
+  }
+  .setup {
+    margin: 1vh auto;
+    padding: 12px;
+    gap: 8px;
+  }
+}
+@media (max-width: 1000px) and (orientation: portrait) {
+  .live-app #live #actions,
+  .live-app #live #progress,
+  .live-app #live #history,
+  .live-app #live #effective,
+  .live-app #live #final {
+    display: none;
+  }
+  .live-app .rotate {
+    display: block;
+  }
+  .live-app #toolbar {
+    display: none;
+  }
+}
+/* Compact landscape: keep the action bar and current stack visible; history is desktop-only in this prototype. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .live-app #history,
+  .live-app #effective {
+    display: none;
+  }
+  .live-app #progress {
+    margin-top: 1px;
+  }
+  .live-app .poker-table {
+    height: clamp(171px, calc(100dvh - 140px), 310px);
+  }
+  .live-app .settled #table .poker-table {
+    height: clamp(171px, calc(100dvh - 140px), 310px);
+  }
+}
+/* Betting UI 0.3: selection only, then explicit commit. */
+.bet-panel {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.presets {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.live-app .presets button {
+  padding: 5px 10px;
+  min-height: 30px;
+  font-size: 12px;
+}
+.live-app .presets button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: #365577;
+  color: #ffe7a9;
+}
+.bet-panel .aggressive {
+  justify-content: center;
+}
+.bet-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  min-height: 14px;
+}
+.nudge {
+  touch-action: none;
+  user-select: none;
+  min-width: 36px;
+}
+.bet-panel .raise {
+  min-width: 125px;
+}
+.live-app .poker-table {
+  height: clamp(220px, calc(100dvh - 275px), 550px);
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .live-app .poker-table {
+    height: clamp(165px, calc(100dvh - 172px), 310px);
+    min-height: 165px;
+  }
+  .live-app .bet-panel {
+    gap: 2px;
+  }
+  .live-app .presets {
+    gap: 3px;
+  }
+  .live-app .presets button {
+    min-height: 26px;
+    padding: 3px 5px;
+    font-size: 10px;
+  }
+  .live-app .bet-panel .aggressive {
+    gap: 3px;
+  }
+  .live-app .bet-panel .raise {
+    min-width: 95px;
+  }
+  .live-app .nudge {
+    min-width: 30px;
+  }
+  .bet-meta {
+    font-size: 9px;
+    min-height: 10px;
+    line-height: 1.1;
+  }
+  .bet-meta .range-hint {
+    display: inline;
+    font-size: 9px;
+  }
+  .live-app .actions {
+    flex-wrap: nowrap;
+  }
+  .live-app .passive {
+    flex-wrap: wrap;
+    max-width: 160px;
+    justify-content: center;
+  }
+}
+/* Keep the NAME row in the reserved seat lanes on short viewports. */
+@media (max-height: 400px) and (orientation: landscape) {
+  .live-app .poker-table {
+    --cpu-card: 15px;
+    --hero-card: 18px;
+    --board-card: 20px;
+  }
+  .live-app .seat-name,
+  .live-app .seat-stack {
+    line-height: 1;
+    font-size: 10px;
+  }
+  .live-app .seat-action {
+    line-height: 1;
+    min-height: 8px;
+  }
+  .live-app .personality {
+    font-size: 8px;
+    line-height: 1;
+  }
+  .live-app .table-center {
+    gap: 1px;
+  }
+  .live-app .pot strong {
+    font-size: 14px;
+  }
+  .live-app .street,
+  .live-app .board-line small {
+    font-size: 8px;
+    line-height: 1;
+  }
+  .live-app .poker-seat {
+    padding: 2px 2px;
+  }
+}
+/* PC functional fix only: two-board settlement needs room for both boards
+   between the top seat and hero. Mobile layout and final visual design deferred. */
+@media (min-width: 1100px) and (min-height: 650px) {
+  .live-app .settled #table .poker-table.double-board {
+    height: clamp(420px, calc(100dvh - 275px), 550px);
+  }
+}
+.live-app .discard-card {
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  min-height: 0;
+  line-height: 1;
+  position: relative;
+}
+.live-app .discard-card[aria-pressed='true'] .card {
+  opacity: 0.58;
+  outline: 3px solid var(--gold);
+}
+.live-app .discard-card[aria-pressed='true']::after {
+  content: '×';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #7d1e2d;
+  font-size: 28px;
+  text-shadow: 0 0 3px #fff;
+}
+.discard-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.discard-panel span {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums lining-nums;
+}

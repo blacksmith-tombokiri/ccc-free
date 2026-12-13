@@ -1,0 +1,453 @@
+/* STEP 8F: hand detail dialog, comparison layout. */
+#hand-details-dialog {
+  box-sizing: border-box;
+  width: min(900px, 94vw);
+  max-width: 94vw;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: hidden;
+  margin: auto;
+  padding: 14px;
+  background: #101c29;
+  color: #f1eee7;
+  border: 1px solid #b49a63;
+  border-radius: 12px;
+  box-shadow: 0 14px 60px #0009;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#hand-details-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+#hand-details-dialog::backdrop {
+  background: #050b13c9;
+}
+#hand-details-dialog * {
+  min-width: 0;
+}
+#hand-details-dialog h2,
+#hand-details-dialog h3,
+#hand-details-dialog h4,
+#hand-details-dialog p {
+  margin: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#hand-details-dialog .hd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #536171;
+  padding-bottom: 6px;
+  flex: none;
+}
+#hand-details-title {
+  color: #e5ca8a;
+  font-size: 25px;
+}
+#hand-details-dialog #hand-details-close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px 10px;
+}
+#hand-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+#hand-details-dialog .hd-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  flex: none;
+}
+#hand-details-dialog .hd-summary > div {
+  background: #1b2b3b;
+  border-radius: 5px;
+  padding: 7px;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+}
+#hand-details-dialog .hd-summary small {
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  color: #b9c7d3;
+}
+#hand-details-dialog .hd-summary strong {
+  font-family: var(--font-numeric);
+  font-size: 22px;
+  line-height: 1.1;
+}
+#hand-details-dialog .hd-negative {
+  color: #eda0a0;
+}
+#hand-details-dialog .hd-positive {
+  color: #a9dcb8;
+}
+#hand-details-dialog .hd-content {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+#hand-details-dialog .hd-board,
+#hand-details-dialog .hd-extra {
+  background: #172839;
+  border: 1px solid #425b70;
+  border-radius: 7px;
+  padding: 9px;
+  display: grid;
+  gap: 6px;
+}
+#hand-details-dialog .hd-board h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #e5ca8a;
+  font-size: 19px;
+}
+#hand-details-dialog .hd-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#hand-details-dialog .hd-compare:has(> .hd-winners:only-child) {
+  grid-template-columns: 1fr;
+}
+#hand-details-dialog .hd-own,
+#hand-details-dialog .hd-winners {
+  background: #101c29;
+  border-radius: 5px;
+  padding: 8px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+#hand-details-dialog .hd-own > h4,
+#hand-details-dialog .hd-winners > h4 {
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  color: #aabed0;
+  letter-spacing: 0.06em;
+}
+#hand-details-dialog .hd-pot-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  color: #e5ca8a;
+  font-size: 15px;
+  border-top: 1px solid #3b5062;
+  padding-top: 4px;
+}
+#hand-details-dialog .best-five {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  justify-content: flex-start;
+  align-items: start;
+}
+#hand-details-dialog .best-group {
+  display: grid;
+  gap: 2px;
+}
+#hand-details-dialog .card-row {
+  display: flex;
+  gap: 2px;
+}
+#hand-details-dialog .card-best-mini {
+  width: clamp(23px, 4vw, 38px);
+  height: auto;
+  aspect-ratio: 72/100;
+}
+#hand-details-dialog .award-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-numeric);
+  font-size: 14px;
+}
+#hand-details-dialog .award-row b {
+  color: #a9dcb8;
+  white-space: nowrap;
+}
+#hand-details-dialog .hd-note {
+  color: #b6c2cc;
+  font-size: 12px;
+}
+#hand-details-dialog .hd-scoops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: #e5ca8a;
+  font-size: 12px;
+}
+#hand-details-dialog .hd-footer {
+  display: flex;
+  justify-content: center;
+  flex: none;
+}
+#hand-details-back {
+  background: #c5a568;
+  color: #101820;
+  border-color: #e5ca8a;
+  min-height: 44px;
+  min-width: 180px;
+}
+#hand-details-dialog .hd-tabs {
+  display: none;
+}
+#actions .hand-details-open {
+  border-color: #ac9461;
+  background: #22364a;
+  color: #e5ca8a;
+}
+#live.settled #actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+#live.settled #actions > button {
+  min-width: 0;
+  min-height: 44px;
+}
+#result .hand-winner-banner {
+  padding: 5px 8px;
+}
+#result .winner-kicker {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+@media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) {
+  #hand-details-dialog {
+    width: min(96vw, 900px);
+    max-width: 96vw;
+    max-height: calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  #hand-details-dialog .hd-header {
+    padding-bottom: 3px;
+  }
+  #hand-details-title {
+    font-size: 19px;
+  }
+  #hand-details-dialog #hand-details-close {
+    min-height: 36px;
+  }
+  #hand-details-body {
+    gap: 4px;
+  }
+  #hand-details-dialog .hd-summary > div {
+    padding: 3px;
+    gap: 1px;
+  }
+  #hand-details-dialog .hd-summary strong {
+    font-size: 17px;
+  }
+  #hand-details-dialog .hd-summary small {
+    font-size: 10px;
+  }
+  #hand-details-dialog .hd-tabs {
+    display: flex;
+    gap: 5px;
+    flex: none;
+  }
+  #hand-details-dialog .hd-tabs button {
+    flex: 1;
+    min-height: 34px;
+    padding: 3px;
+    font-size: 12px;
+  }
+  #hand-details-dialog .hd-tabs button[aria-pressed='true'] {
+    border-color: #e5ca8a;
+    color: #e5ca8a;
+    background: #34485b;
+  }
+  #hand-details-dialog .hd-board[data-hd-active='false'] {
+    display: none;
+  }
+  #hand-details-dialog .hd-board,
+  #hand-details-dialog .hd-extra {
+    padding: 5px;
+    gap: 3px;
+  }
+  #hand-details-dialog .hd-board h3 {
+    font-size: 15px;
+  }
+  #hand-details-dialog .hd-board h3 .board-plate {
+    height: 23px;
+    width: 22px;
+  }
+  #hand-details-dialog .hd-own,
+  #hand-details-dialog .hd-winners {
+    padding: 5px;
+    gap: 3px;
+  }
+  #hand-details-dialog .hd-pot-heading {
+    font-size: 13px;
+    padding-top: 2px;
+  }
+  #hand-details-dialog .award-row {
+    font-size: 12px;
+  }
+  #hand-details-dialog .card-best-mini {
+    width: clamp(21px, 4vw, 30px);
+  }
+  #hand-details-dialog .best-five {
+    gap: 5px;
+  }
+  #hand-details-dialog .best-group small {
+    font-size: 9px;
+  }
+  #hand-details-back {
+    min-height: 38px;
+    padding: 4px 14px;
+  }
+  #live.settled #actions > button {
+    flex: 0 1 40%;
+    min-height: 44px;
+  }
+  #live.settled #result .hand-winner-banner {
+    padding: 2px 5px;
+  }
+  #live.settled #result .hand-winner-banner h2 {
+    font-size: 15px;
+    line-height: 1.05;
+    margin: 1px 0;
+  }
+  #live.settled #result .hand-winner-banner p,
+  #live.settled #result .winner-kicker {
+    font-size: 10px;
+    line-height: 1.1;
+    margin: 0;
+  }
+  #live.settled #result .fx-scoop-list {
+    margin: 2px 0;
+    gap: 2px;
+  }
+  #live.settled #result .fx-scoop-label {
+    font-size: 10px;
+  }
+}
+
+.hd-quick {
+  display: none;
+}
+#hand-details-dialog .best-five {
+  margin: 0;
+}
+#hand-details-dialog .hd-board h3 .board-id-plate {
+  --board-plate-width: 25px;
+  --board-plate-height: 29px;
+  --board-plate-font: 19px;
+}
+@media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) {
+  #hand-details-dialog .hd-tabs button:first-child {
+    color: #e5ca8a;
+  }
+  #hand-details-dialog .hd-tabs button:nth-child(2) {
+    color: #d6e3ed;
+  }
+  #hand-details-dialog .hd-tabs + .hd-content .hd-board > h3 {
+    display: none;
+  }
+  #hand-details-dialog .hd-board:only-child > h3 {
+    font-size: 14px;
+    line-height: 1.1;
+  }
+  #hand-details-dialog .hd-scoops {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  #hand-details-dialog .hd-summary small {
+    line-height: 1.1;
+  }
+  #hand-details-dialog .hd-own,
+  #hand-details-dialog .hd-winners {
+    gap: 2px;
+  }
+  #hand-details-dialog .hd-pot-heading {
+    line-height: 1.1;
+  }
+  #hand-details-dialog .award-row {
+    line-height: 1.15;
+  }
+  #hand-details-dialog .hd-own p {
+    line-height: 1.2;
+  }
+  #hand-details-dialog .hd-footer button {
+    min-height: 36px;
+  }
+  #live.settled:has(#actions .hand-details-open) #result {
+    display: none;
+  }
+  #live.settled:has(#actions .hand-details-open) .hd-quick {
+    display: inline;
+    color: #e5ca8a;
+    font-family: var(--font-numeric);
+    font-weight: 500;
+    font-size: 10px;
+  }
+  #live.settled:has(#actions .hand-details-open) #progress,
+  #live.settled:has(#actions .hand-details-open) #history,
+  #live.settled:has(#actions .hand-details-open) #effective,
+  #live.settled:has(#actions .hand-details-open) #final {
+    display: none;
+  }
+  #live.settled:has(#actions .hand-details-open) .table-status {
+    white-space: normal;
+  }
+}
+@media (orientation: landscape) and (max-width: 1000px) and (max-height: 350px) {
+  .live-app #live.settled:has(#actions .hand-details-open) #table .poker-table {
+    row-gap: 2px;
+  }
+  .live-app #live.settled:has(#actions .hand-details-open) #table .table-center {
+    gap: 1px;
+  }
+  .live-app #live.settled:has(#actions .hand-details-open) #table .poker-table.double-board {
+    --board-card: 20px;
+    --hero-card: 24px;
+  }
+  #hand-details-dialog .hd-summary strong {
+    font-size: 15px;
+  }
+  #hand-details-dialog .hd-header {
+    padding: 0;
+  }
+  #hand-details-dialog #hand-details-close {
+    min-height: 32px;
+  }
+  #hand-details-dialog .hd-tabs button {
+    min-height: 30px;
+  }
+  #hand-details-dialog .hd-footer button {
+    min-height: 32px;
+  }
+  #hand-details-dialog .card-best-mini {
+    width: clamp(20px, 3.7vw, 25px);
+  }
+}
+
+@media not all and (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) {
+  #result .hand-winner-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 10px;
+    padding: 7px 12px;
+  }
+  #result .hand-winner-banner h2,
+  #result .hand-winner-banner p {
+    margin: 0;
+    line-height: 1.2;
+  }
+  #result .hand-winner-banner .fx-scoop-list {
+    grid-column: 1/-1;
+    margin: 2px 0 0;
+  }
+}

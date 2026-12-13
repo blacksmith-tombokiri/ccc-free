@@ -1,0 +1,784 @@
+.mobile-setup-game,
+.mobile-setup-options,
+.mobile-setup-actions,
+.mobile-settings-content,
+.mobile-records-controls,
+.mobile-records-actions {
+  display: contents;
+}
+#mobile-settings-nav,
+#mobile-rotate-gate:not([open]) {
+  display: none;
+}
+#mobile-rotate-gate {
+  box-sizing: border-box;
+  width: min(94vw, 480px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 24px 14px;
+  text-align: center;
+  background: #102031;
+  color: #f1eee7;
+  border: 1px solid #c5a568;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px #0008;
+}
+#mobile-rotate-gate[open] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+#mobile-rotate-gate::backdrop {
+  background: #081321;
+}
+#mobile-rotate-gate h2 {
+  font-family: var(--font-display, Georgia);
+  font-size: 26px;
+  line-height: 1.1;
+  color: #e5ca8a;
+  margin: 0;
+}
+#mobile-rotate-gate p {
+  margin: 0;
+  font-size: 14px;
+}
+#mobile-rotate-gate small {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #aebed0;
+}
+html.mobile-portrait #mobile-rotate-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+}
+html.mobile-portrait dialog:not(#mobile-rotate-gate) {
+  visibility: hidden;
+}
+@media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) {
+  /* Landscape-only menus, same content and navigation as desktop. */
+  .live-app:not(:has(#live:not([hidden]))) {
+    padding: 4px max(9px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom))
+      max(9px, env(safe-area-inset-left));
+    gap: 4px;
+    min-width: 0;
+  }
+  .live-app:not(:has(#live:not([hidden]))) .live-header {
+    min-height: 28px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .live-app:not(:has(#live:not([hidden]))) #sound-toggle {
+    min-height: 30px;
+    font-size: 11px;
+  }
+  .live-app
+    > :is(
+      #setup,
+      #settings,
+      #records,
+      #guide,
+      #players,
+      #achievements,
+      #session-history,
+      #last-result,
+      #history-result,
+      #replace-confirm
+    ):not([hidden]) {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 10px;
+    gap: 7px;
+    max-height: calc(100dvh - 55px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: linear-gradient(145deg, #172638f7, #101b2bf7);
+    border-color: #61768c;
+    border-radius: 8px;
+  }
+  .live-app
+    > :is(
+      #setup,
+      #settings,
+      #records,
+      #guide,
+      #players,
+      #achievements,
+      #session-history,
+      #last-result,
+      #history-result,
+      #replace-confirm
+    )
+    h1 {
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    color: #e5ca8a;
+    margin: 0;
+  }
+  .live-app
+    > :is(
+      #setup,
+      #settings,
+      #records,
+      #guide,
+      #players,
+      #achievements,
+      #session-history,
+      #last-result,
+      #history-result,
+      #replace-confirm
+    )
+    button {
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .live-app > :is(#setup, #settings, #records, #guide) select {
+    min-height: 36px;
+    font-size: 13px;
+    padding: 4px 8px;
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+  .live-app > :is(#settings, #records, #guide) label {
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  #home,
+  #home:has(#last-result-button:not([hidden])) {
+    width: 100%;
+    max-width: 960px;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 8px 14px;
+    margin: 4px auto;
+    padding: 10px 12px;
+    align-items: center;
+  }
+  #home .home-brand {
+    margin: 0;
+    min-width: 0;
+  }
+  #home .ccc-classic-mark {
+    width: clamp(150px, 72%, 280px);
+  }
+  #home .ccc-classic .ccc-logo-wordmark {
+    font-size: clamp(17px, 7.3cqw, 30px);
+    white-space: normal;
+  }
+  #home .brand-sub {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+  }
+  #home .home-menu {
+    gap: 5px 7px;
+  }
+  #home .home-menu > button {
+    min-height: 40px;
+    font-size: clamp(12px, 1.8vw, 16px);
+    padding: 5px 8px;
+    gap: 6px;
+  }
+  #home .home-menu > #play,
+  #home .home-menu > #continue {
+    min-height: 44px;
+    font-size: clamp(15px, 2vw, 19px);
+  }
+  #home .home-menu > #continue-summary {
+    min-height: 30px;
+    padding: 4px 6px;
+  }
+  #home .home-footer {
+    padding: 0;
+    gap: 2px;
+  }
+  #home .menu-icon {
+    width: 17px;
+    height: 17px;
+  }
+  #setup:not([hidden]) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+  #setup h1 {
+    grid-column: 1/-1;
+  }
+  #setup .mobile-setup-game,
+  #setup .mobile-setup-options {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #455667;
+    border-radius: 6px;
+    background: #102031;
+  }
+  #setup .mobile-setup-game label,
+  #setup .mobile-setup-options label {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: #d1deeb;
+    line-height: 1.15;
+  }
+  #setup .mobile-setup-game p,
+  #setup .mobile-setup-options p {
+    font-size: 11px;
+    line-height: 1.45;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  #setup .mobile-setup-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #setup .mobile-setup-options #freeplay-summary,
+  #setup .mobile-setup-options label:has(#identity) {
+    grid-column: 1/-1;
+  }
+  #setup .mobile-setup-actions {
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 7px;
+  }
+  #setup .mobile-setup-actions button {
+    min-height: 40px;
+  }
+  #setup #start {
+    background: #c5a568;
+    color: #101820;
+    border-color: #e5ca8a;
+    font-weight: 700;
+  }
+  #settings:not([hidden]) {
+    grid-template-columns: minmax(105px, 0.27fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: calc(100dvh - 55px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  #settings h1 {
+    grid-column: 1/-1;
+  }
+  #mobile-settings-nav {
+    display: grid;
+    gap: 5px;
+    align-content: start;
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    overflow: auto;
+  }
+  #mobile-settings-nav button[aria-pressed='true'] {
+    background: #31455d;
+    border-color: #e5ca8a;
+    color: #e5ca8a;
+  }
+  #settings .mobile-settings-content {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: 3px;
+  }
+  #settings .setting-group {
+    padding: 8px;
+    gap: 7px;
+    margin: 0;
+    min-width: 0;
+  }
+  #settings .setting-group:not(.mobile-setting-active) {
+    display: none;
+  }
+  #settings .setting-group h2 {
+    font-size: 16px;
+    color: #e5ca8a;
+  }
+  #settings .setting-group label {
+    min-height: 32px;
+    gap: 8px;
+  }
+  #settings .setting-group label select {
+    width: auto;
+    max-width: 65%;
+  }
+  #settings .setting-group input[type='checkbox'] {
+    width: 23px;
+    height: 23px;
+    flex: none;
+  }
+  #settings .setting-group p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  #settings-back {
+    grid-column: 1/-1;
+  }
+  #sound-controls .sound-grid {
+    grid-template-columns: minmax(105px, 0.9fr) minmax(90px, 1.3fr) 40px;
+    column-gap: 8px;
+    row-gap: 5px;
+    align-items: center;
+  }
+  #sound-controls .sound-label {
+    font-family: var(--font-display, Georgia);
+    font-size: 13px;
+    letter-spacing: 0.025em;
+    margin: 0;
+  }
+  #sound-controls .sound-control {
+    min-width: 0;
+  }
+  #sound-controls .sound-control input[type='range'] {
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    margin: 0;
+    touch-action: pan-y;
+  }
+  #sound-controls .sound-control select {
+    width: 100%;
+    min-height: 36px;
+  }
+  #sound-controls .sound-value {
+    min-width: 36px;
+    font-size: 13px;
+    margin: 0;
+  }
+  #sound-controls .sound-empty {
+    display: block;
+    visibility: hidden;
+  }
+  #sound-controls .sound-check {
+    font-size: 11px;
+    gap: 5px;
+  }
+  #sound-controls .sound-now-playing {
+    margin: 2px 0;
+    padding-top: 5px;
+  }
+  #records:not([hidden]) {
+    grid-template-columns: minmax(135px, 0.34fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    height: calc(100dvh - 55px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  #records h1 {
+    grid-column: 1/-1;
+  }
+  #records .mobile-records-controls {
+    display: block;
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  #records .records-nav {
+    display: grid;
+    gap: 6px;
+  }
+  #records .records-nav label {
+    display: grid;
+    gap: 3px;
+  }
+  #records .mobile-records-actions {
+    display: grid;
+    grid-column: 1;
+    grid-row: 3;
+    align-content: start;
+    gap: 5px;
+    min-height: 0;
+    overflow: auto;
+  }
+  #records .mobile-records-actions button {
+    font-size: 12px;
+  }
+  #records-body {
+    grid-column: 2;
+    grid-row: 2/4;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: 3px;
+  }
+  #guide:not([hidden]) {
+    grid-template-columns: minmax(125px, 0.3fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    height: calc(100dvh - 55px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  #guide .guide-head,
+  #guide > p {
+    grid-column: 1/-1;
+  }
+  #guide > p {
+    font-size: 11px;
+    margin: 0;
+  }
+  #guide .guide-nav {
+    grid-column: 1;
+    grid-row: 3;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-height: 0;
+    overflow: auto;
+    gap: 5px;
+  }
+  #guide .guide-nav button {
+    font-size: 12px;
+  }
+  #guide-variant-row {
+    grid-column: 1;
+    grid-row: 4;
+    display: grid;
+    gap: 3px;
+  }
+  #guide-body {
+    grid-column: 2;
+    grid-row: 3/5;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+    padding-right: 3px;
+    gap: 7px;
+  }
+  #guide-body .guide-section {
+    padding: 8px;
+  }
+  #guide-body p,
+  #guide-body li,
+  #guide-body dd {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  #players:not([hidden]),
+  #achievements:not([hidden]),
+  #session-history:not([hidden]),
+  #history-result:not([hidden]),
+  #last-result:not([hidden]) {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100dvh - 55px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  #last-result:not([hidden]) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  :is(#players-body, #achievements-body, #session-history-body, #history-result-body, #last-result-body) {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: 3px;
+    align-content: start;
+  }
+  #players .cpu-catalog {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #players .cpu-catalog .cpu-tile {
+    padding: 5px;
+    gap: 3px;
+    min-width: 0;
+  }
+  #players .cpu-catalog .cpu-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4;
+    max-height: 120px;
+    background-position: center 20%;
+    background-size: cover;
+  }
+  #players .cpu-tile strong {
+    font-size: 13px;
+    line-height: 1.1;
+  }
+  #players .cpu-tile small {
+    font-size: 9px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  #players .cpu-profile-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 8px;
+    padding: 8px;
+  }
+  #players .cpu-profile-layout .cpu-profile-header .cpu-art {
+    max-width: 150px;
+    max-height: 180px;
+  }
+  #players .cpu-profile-layout .cpu-profile-header {
+    gap: 5px;
+  }
+  #players .cpu-profile-description {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  #players .cpu-profile-layout .rec-chart {
+    max-height: 190px;
+    width: 100%;
+  }
+  #players .cpu-profile-aptitude {
+    padding: 7px;
+    gap: 5px;
+  }
+  #achievements-body .ach-medal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #achievements-body .ach-medal-grid .ach-row {
+    grid-template-columns: 50px minmax(0, 1fr);
+    min-height: 78px;
+    padding: 7px;
+    gap: 6px;
+  }
+  #achievements-body .ach-medal-grid .ach-symbol {
+    width: 48px;
+    height: 48px;
+    padding: 9px;
+  }
+  #achievements-body .ach-medal-info strong {
+    font-size: 13px;
+  }
+  :is(#last-result-body, #history-result-body) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 7px;
+  }
+  :is(#last-result-body, #history-result-body) > * {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  #last-result-body > .result-hero,
+  #history-result-body > .result-hero {
+    grid-column: 1;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-content: start;
+    gap: 6px;
+    padding: 10px;
+  }
+  #last-result-body > .result-core,
+  #history-result-body > .result-core {
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .result-hero-emblem {
+    width: 40px;
+  }
+  .result-hero-copy b {
+    font-size: 22px;
+    line-height: 1.05;
+  }
+  .result-hero-copy small {
+    font-size: 10px;
+  }
+  .result-hero-value {
+    grid-column: 1/-1;
+    border-left: 0;
+    border-top: 1px solid #ffffff24;
+    padding: 7px 0 0;
+    text-align: center;
+  }
+  .result-hero-value strong {
+    font-size: 32px;
+  }
+  .result-core .rec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .result-core .rec-grid > div {
+    padding: 5px;
+  }
+  .result-core .rec-grid strong {
+    font-size: 18px;
+  }
+  .result-core .rec-chart {
+    max-height: 135px;
+    width: 100%;
+  }
+  #last-result .records-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  :is(#records-body, #achievements-body, #session-history-body, #last-result-body, #history-result-body)
+    .rec-section {
+    margin: 0 0 7px;
+    padding: 8px;
+    gap: 6px;
+    min-width: 0;
+  }
+  #records-body .rec-chart {
+    max-height: 230px;
+    width: 100%;
+  }
+  #records-body .rec-grid {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 6px;
+  }
+  #records-body .rec-grid strong {
+    font-size: 18px;
+  }
+  #session-history-body .history-item {
+    min-height: 42px;
+  }
+}
+@media (orientation: landscape) and (max-width: 640px) and (max-height: 340px) {
+  #home,
+  #home:has(#last-result-button:not([hidden])) {
+    padding: 7px 8px;
+    gap: 5px 10px;
+  }
+  #home .home-menu > button {
+    min-height: 36px;
+    font-size: 11px;
+  }
+  #home .home-menu > #play,
+  #home .home-menu > #continue {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  #home .home-menu > #continue-summary {
+    min-height: 24px;
+  }
+  #home .home-facts,
+  #home .home-footer small {
+    font-size: 8px;
+  }
+  #home .ccc-classic-mark {
+    width: clamp(130px, 70%, 210px);
+  }
+  #setup .mobile-setup-game,
+  #setup .mobile-setup-options {
+    padding: 7px;
+    gap: 5px;
+  }
+  #setup .mobile-setup-actions button {
+    min-height: 36px;
+  }
+  #settings .setting-group label {
+    min-height: 28px;
+  }
+  #mobile-settings-nav button,
+  #guide .guide-nav button {
+    min-height: 31px;
+  }
+  #records .records-nav select {
+    min-height: 30px;
+  }
+  #records .mobile-records-actions button {
+    min-height: 31px;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) {
+  #setup .mobile-setup-options {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  #setup .mobile-setup-game label,
+  #setup .mobile-setup-options label {
+    justify-items: stretch;
+    align-items: stretch;
+  }
+  #setup .mobile-setup-game select,
+  #setup .mobile-setup-options select {
+    width: 100%;
+    max-width: 100%;
+  }
+  #players .cpu-profile-layout .cpu-profile-header .cpu-art {
+    width: min(100%, 135px);
+    max-height: none;
+    aspect-ratio: 3/4;
+    height: auto;
+    background-position: center;
+  }
+  #last-result-body > .result-core > .rec-section:nth-child(2),
+  #history-result-body > .result-core > .rec-section:nth-child(2) {
+    grid-row: 1;
+  }
+  #achievements-body > .rec-section:first-child {
+    grid-template-columns: minmax(70px, 0.22fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 5px 8px;
+  }
+  #achievements-body > .rec-section:first-child h2,
+  #achievements-body > .rec-section:first-child p {
+    grid-column: 1/-1;
+  }
+  #achievements-body > .rec-section:first-child .rec-grid strong {
+    font-size: 20px;
+  }
+  #achievements-body > .rec-section:first-child p {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 1000px) and (max-height: 540px) {
+  #players .cpu-catalog {
+    --tile-h: clamp(48px, calc((100dvh - 176px) / 3), 104px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #players .cpu-catalog .cpu-tile {
+    display: grid;
+    grid-template-columns: calc((var(--tile-h) - 10px) * 0.75) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    align-content: center;
+    column-gap: 7px;
+    row-gap: 1px;
+    height: var(--tile-h);
+    min-height: 0;
+    padding: 4px;
+    text-align: left;
+    overflow: hidden;
+  }
+  #players .cpu-catalog .cpu-art {
+    grid-column: 1;
+    grid-row: 1/3;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4;
+    max-height: none;
+    align-self: center;
+    border-radius: 3px;
+    background-position: center 20%;
+  }
+  #players .cpu-catalog .cpu-tile strong {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    padding: 0;
+    line-height: 1.12;
+    font-size: clamp(12px, 2vw, 17px);
+    overflow-wrap: normal;
+  }
+  #players .cpu-catalog .cpu-tile small {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    padding: 0;
+    font-size: clamp(8px, 1.3vw, 11px);
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  #players .cpu-catalog .your-tile {
+    min-height: 30px;
+    padding: 5px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}

@@ -1,0 +1,205 @@
+/* STEP 5 / presentation: no reflow of seats/cards or new waits */
+.presentation-stage[hidden] {
+  display: none !important;
+}
+.cue-deal,
+.cue-chips {
+  background: transparent;
+}
+.cue-deal .cue-panel,
+.cue-chips .cue-panel {
+  padding: 5px 12px;
+  gap: 3px;
+  min-width: 0;
+  background: #172734f2;
+  box-shadow: none;
+  border-color: #607687;
+  align-self: center;
+}
+.cue-deal .cue-panel > small:last-child,
+.cue-chips .cue-panel > small:last-child {
+  display: none;
+}
+.cue-deal .cue-panel .cue-cards .card {
+  width: 23px;
+}
+.cue-chips.cue-motion:not(.cue-eco) .cue-chip {
+  animation: none;
+}
+.fx-flight {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ccc-flight var(--fx-duration) cubic-bezier(0.2, 0.7, 0.3, 1) var(--fx-delay) both;
+  will-change: transform, opacity;
+}
+.fx-flight .card {
+  width: 28px !important;
+  height: auto;
+  aspect-ratio: 5/7;
+  box-shadow: 0 2px 5px #0006;
+}
+.fx-flight .chip {
+  width: 28px !important;
+  height: 28px !important;
+}
+@keyframes ccc-flight {
+  0% {
+    transform: translate(-50%, -50%) scale(0.82);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--fx-dx)), calc(-50% + var(--fx-dy))) scale(0.9);
+    opacity: 0;
+  }
+}
+.cue-street.cue-motion:not(.cue-eco) .cue-cards {
+  animation: ccc-street var(--cue-ms) ease-out both;
+}
+@keyframes ccc-street {
+  from {
+    opacity: 0.35;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.cue-allin-action.cue-effects .cue-panel,
+.cue-allin.cue-effects .cue-panel {
+  border-color: #e5ca8a;
+  box-shadow: 0 0 18px #e5ca8a35;
+}
+.cue-allin.cue-effects .cue-panel > strong {
+  letter-spacing: 0.08em;
+}
+:root[data-effects='true'] #table .fx-used {
+  outline: 2px solid #e5ca8a;
+  outline-offset: -2px;
+}
+.fx-win-once {
+  animation: ccc-win 620ms ease-out both;
+}
+@keyframes ccc-win {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #96d7ad00;
+  }
+  35% {
+    box-shadow:
+      0 0 0 3px #96d7ad99,
+      0 0 18px #96d7ad55;
+  }
+}
+.fx-scoop-list {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 5px 0;
+}
+.fx-scoop-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  color: #b1dfbb;
+  border: 1px solid #5c9277;
+  border-radius: 4px;
+  padding: 3px 8px;
+  background: #1d3a32;
+}
+.fx-hand-once .fx-scoop-label {
+  animation: ccc-appear 360ms ease-out both;
+}
+#last-result-body .rec-hero {
+  border-radius: 8px;
+  border: 1px solid #455667;
+  background: #182733;
+}
+#last-result-body[data-fx-outcome='CLEAR'] .rec-hero,
+#last-result-body[data-fx-outcome='CHAMPION'] .rec-hero {
+  border-color: #c5a568;
+  background: linear-gradient(115deg, #192833, #3d3524, #192833);
+}
+#last-result-body[data-fx-outcome='CHAMPION'] .rec-hero b {
+  color: #f2db9e;
+}
+#last-result-body[data-fx-outcome='FINISHED'] .rec-hero {
+  border-color: #648eaa;
+  background: #1b3448;
+}
+#last-result-body[data-fx-outcome='GAME_OVER'] .rec-hero {
+  border-color: #82575d;
+  background: #30262d;
+}
+#last-result-body.fx-session-once .rec-hero {
+  animation: ccc-appear 360ms ease-out both;
+}
+#last-result-body.fx-session-once[data-fx-outcome='CLEAR'] .rec-hero,
+#last-result-body.fx-session-once[data-fx-outcome='CHAMPION'] .rec-hero {
+  animation: ccc-result 850ms ease-out both;
+}
+@keyframes ccc-result {
+  from {
+    opacity: 0.75;
+    box-shadow: 0 0 20px #e5ca8a55;
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 0 transparent;
+  }
+}
+#last-result-body.fx-session-once .ach-unlocked .ach-row,
+#last-result-body.fx-session-once .fx-reveal-row {
+  animation: ccc-appear 350ms ease-out both;
+  animation-delay: calc(var(--fx-i, 0) * 70ms);
+}
+@keyframes ccc-appear {
+  from {
+    opacity: 0.58;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-height: 440px) {
+  .fx-flight .card {
+    width: 19px !important;
+  }
+  .fx-flight .chip {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .cue-deal .cue-panel .cue-cards .card {
+    width: 18px;
+  }
+  .cue-deal .cue-panel strong,
+  .cue-chips .cue-panel strong {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-flight {
+    display: none !important;
+  }
+  .fx-win-once,
+  .fx-hand-once .fx-scoop-label,
+  #last-result-body.fx-session-once .rec-hero,
+  #last-result-body.fx-session-once .ach-unlocked .ach-row,
+  #last-result-body.fx-session-once .fx-reveal-row,
+  .cue-street.cue-motion .cue-cards {
+    animation: none !important;
+  }
+}
