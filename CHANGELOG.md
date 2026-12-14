@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## HAND HISTORY Ver.1.0
+
+- PLAYER RECORDSから全種目の最新30ハンドを再閲覧。HAND DETAILSを再利用し、MASKの匿名性を維持。
+- 既存バックアップを読み込み可能。新形式は旧版との下位互換なし。履歴は512KiB以内・保存容量優先で古いものから削減。PWA 1.0-pwa.10。
+
 ## APP UPDATE
 
 - SETTINGS / DATA に現在・最新ビルド、CHECK FOR UPDATE、UPDATE NOWを追加。HOMEからのみ適用、別のCCC画面がある場合は拒否。セーブ・CPU・解析は未変更。PWA 1.0-pwa.9。

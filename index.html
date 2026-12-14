@@ -9,7 +9,7 @@
       content="9種類のポーカーと9人のライバル。PC・スマートフォン横画面対応の無料CPU対戦ポーカーゲーム。現金・換金なし。"
     />
     <meta name="theme-color" content="#101820" />
-    <meta id="ccc-build-version" name="ccc-build-version" content="1.0-pwa.9" />
+    <meta id="ccc-build-version" name="ccc-build-version" content="1.0-pwa.10" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
     <!-- Cormorant_Garamond font license
@@ -704,7 +704,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <section class="setting-group" data-setting-panel="data">
             <h2>APP UPDATE</h2>
             <div id="app-update-panel">
-              <dl><dt>CURRENT VERSION</dt><dd id="app-update-current">1.0-pwa.9</dd><dt>LATEST VERSION</dt><dd id="app-update-latest">—</dd></dl>
+              <dl><dt>CURRENT VERSION</dt><dd id="app-update-current">1.0-pwa.10</dd><dt>LATEST VERSION</dt><dd id="app-update-latest">—</dd></dl>
               <div class="app-update-actions"><button id="app-update-check" type="button" disabled>CHECK FOR UPDATE</button><button id="app-update-now" type="button" disabled>UPDATE NOW</button></div>
               <p id="app-update-status" class="muted" role="status">CHECK FOR UPDATEで最新版を確認できます。</p>
               <p id="app-update-home-only" class="muted" hidden>更新はHOMEからSETTINGSを開いて実行してください。</p>
@@ -755,6 +755,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <div id="records-body"></div>
         <div class="mobile-records-actions">
+          <button id="records-hand-history">HAND HISTORY / 直近30ハンド</button>
           <button id="records-history">SESSION HISTORY / 直近100戦</button
           ><button id="records-guide">GUIDE / 戦績の見方</button><button id="records-back">HOME</button>
         </div>
@@ -831,6 +832,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <small id="effective"></small>
       </section>
     </main>
+    <dialog id="hand-history-dialog" aria-labelledby="hand-history-title">
+      <header class="hd-header"><div><h2 id="hand-history-title">HAND HISTORY</h2><small id="hand-history-meta"></small></div><button id="hand-history-close" type="button" aria-label="閉じる">✕</button></header>
+      <div id="hand-history-body"></div>
+      <footer class="hd-footer"><button id="hand-history-back" type="button" hidden>BACK TO HISTORY</button></footer>
+    </dialog>
     <dialog id="app-update-dialog" aria-labelledby="app-update-title">
       <h2 id="app-update-title">APP UPDATE</h2>
       <p id="app-update-dialog-status" role="status">更新を適用しています…</p>

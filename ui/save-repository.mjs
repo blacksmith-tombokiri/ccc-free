@@ -5,6 +5,7 @@ import * as sessionStats from '../engine/session-stats.mjs';
 import * as tableRenderer from './table-renderer.mjs';
 import * as resultRenderer from './result-renderer.mjs';
 import * as playerRecords from './player-records.mjs';
+import { appendHandHistory, validateHandHistory } from './hand-history.mjs';
 
 export { validateData };
 export { parseBackup };
@@ -200,7 +201,8 @@ function validateResult(r) {
 function validateData(data) {
   const d = structuredClone(data);
   if (!Object.hasOwn(d, 'lastSetup')) d.lastSetup = setupFrom(d.activeSession ?? d.lastResult);
-  check(keys(d, Object.keys(emptyData())));
+  check(keys(d, [...Object.keys(emptyData()), ...(Object.hasOwn(d, 'handHistory') ? ['handHistory'] : [])]));
+  if (Object.hasOwn(d, 'handHistory')) validateHandHistory(d.handHistory);
   const p = d.lastSetup;
   check(
     keys(p, Object.keys(defaultSetup())) &&
@@ -271,6 +273,12 @@ function checkpointData(data, checkpoint, result = null) {
     d.lastResult = structuredClone(result);
   }
   playerRecords.checkpoint(d, checkpoint, result);
+  if (checkpoint.lastHandSummary && !(d.handHistory??[]).some(e=>e.summary.handId===checkpoint.lastHandSummary.handId)) {
+    try {
+      const roster=sessionManager.SessionManager.restore(checkpoint).getView().roster;
+      d.handHistory=appendHandHistory(d.handHistory??[],checkpoint,roster);
+    } catch {} // Optional history must not block an otherwise valid checkpoint.
+  }
   return d;
 }
 function describeData(d) {
@@ -341,6 +349,7 @@ class SaveRepository {
     try {
       valid = validateData(candidate);
       raw = JSON.stringify(valid);
+      while (bytes(raw)>MAX_BYTES && valid.handHistory?.length) { valid.handHistory.shift(); raw=JSON.stringify(valid); }
       check(bytes(raw) <= MAX_BYTES, 'FILE_TOO_LARGE');
     } catch (e) {
       return { ok: false, code: e.message };
@@ -350,7 +359,14 @@ class SaveRepository {
         this.markExternalChange();
         return { ok: false, code: 'EXTERNAL_CHANGE' };
       }
-      this.#storage.setItem(STORAGE_KEY, raw);
+      // History is optional: prefer the critical checkpoint if browser quota is smaller.
+      for (;;) {
+        try { this.#storage.setItem(STORAGE_KEY, raw); break; }
+        catch (e) {
+          if (e?.name!=='QuotaExceededError'||!valid.handHistory?.length) throw e;
+          valid.handHistory.shift(); raw=JSON.stringify(valid);
+        }
+      }
     } catch {
       this.#error = 'WRITE_FAILED';
       return { ok: false, code: this.#error };
@@ -362,7 +378,9 @@ class SaveRepository {
     return { ok: true };
   }
   saveCheckpoint(checkpoint, result) {
-    return this.commit(checkpointData(this.#data, checkpoint, result));
+    const saved=this.commit(checkpointData(this.#data, checkpoint, result));
+    if(saved.ok && checkpoint.lastHandSummary && !this.#data.handHistory?.some(e=>e.summary.handId===checkpoint.lastHandSummary.handId)) saved.historyOmitted=true;
+    return saved;
   }
   saveSettings(patch) {
     return this.commit({ ...this.data, settings: { ...this.#data.settings, ...patch } });
