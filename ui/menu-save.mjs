@@ -3,6 +3,7 @@ import * as sessionDisplay from './session-display.mjs';
 import * as saveRepository from './save-repository.mjs';
 import * as gameVariantConfig from '../engine/game-variant-config.mjs';
 import * as playerRecords from './player-records.mjs';
+import { seedCareer } from './career-stats.mjs';
 
 const $ = (id) => document.getElementById(id);
 
@@ -157,6 +158,7 @@ class MenuSave {
       mode,
       $('records-variant').value,
       $('records-length').value,
+      d.careerStats ?? seedCareer(d),
     );
     this.show('records');
   }

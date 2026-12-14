@@ -5,6 +5,7 @@ import * as sessionStats from '../engine/session-stats.mjs';
 import * as tableRenderer from './table-renderer.mjs';
 import * as resultRenderer from './result-renderer.mjs';
 import * as playerRecords from './player-records.mjs';
+import { advanceCareer, seedCareer, validateCareer } from './career-stats.mjs';
 import { appendHandHistory, validateHandHistory } from './hand-history.mjs';
 
 export { validateData };
@@ -201,7 +202,8 @@ function validateResult(r) {
 function validateData(data) {
   const d = structuredClone(data);
   if (!Object.hasOwn(d, 'lastSetup')) d.lastSetup = setupFrom(d.activeSession ?? d.lastResult);
-  check(keys(d, [...Object.keys(emptyData()), ...(Object.hasOwn(d, 'handHistory') ? ['handHistory'] : [])]));
+  check(keys(d, [...Object.keys(emptyData()), ...(Object.hasOwn(d, 'handHistory') ? ['handHistory'] : []), ...(Object.hasOwn(d, 'careerStats') ? ['careerStats'] : [])]));
+  if (Object.hasOwn(d, 'careerStats')) validateCareer(d.careerStats);
   if (Object.hasOwn(d, 'handHistory')) validateHandHistory(d.handHistory);
   const p = d.lastSetup;
   check(
@@ -249,6 +251,7 @@ function validateData(data) {
   playerRecords.migrate(d);
   playerRecords.validate(d);
   if (d.records.schemaVersion === 3) {
+    if (d.records.sessionHistory.length > 100 && !d.careerStats) d.careerStats = seedCareer(d);
     playerRecords.compact(d.records);
     playerRecords.validate(d);
   }
@@ -266,6 +269,7 @@ function parseBackup(raw) {
 }
 function checkpointData(data, checkpoint, result = null) {
   const d = structuredClone(data);
+  d.careerStats = advanceCareer(d, checkpoint);
   d.activeSession = structuredClone(checkpoint);
   d.lastSetup = setupFrom(checkpoint, d.lastSetup);
   if (checkpoint.phase === 'SESSION_END') {
