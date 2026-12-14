@@ -14,6 +14,7 @@ import * as modSoundEngine from './sound-engine.mjs';
 import * as modGuideController from './guide-controller.mjs';
 import { QuickGuideController } from './quick-guide-controller.mjs';
 import { AppUpdateController } from './app-update.mjs';
+import { HandHistoryController } from './hand-history.mjs';
 import * as modCpuProfileController from './cpu-profile-controller.mjs';
 import * as modGameBalance from '../engine/game-balance.mjs';
 
@@ -43,6 +44,7 @@ menu.audio = audio;
 c.sound = audio;
 menu.quickGuide = new QuickGuideController(menu);
 menu.appUpdate = new AppUpdateController(menu);
+menu.handHistory = new HandHistoryController(menu);
 const guide = new modGuideController.GuideController(menu);
 const profiles = new modCpuProfileController.CPUProfileController(menu);
 function equityLabel(e, id) {

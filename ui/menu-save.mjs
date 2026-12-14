@@ -206,7 +206,7 @@ class MenuSave {
       }
       this.savedKey = key;
       this.pending = null;
-      this.status(`保存済み · ${v.completedHands} HANDS`);
+      this.status(`保存済み · ${v.completedHands} HANDS${r.historyOmitted ? ' · HAND HISTORY未保存' : ''}`);
       if (newCompletion)
         try {
           const a = window.CCCAnalytics,

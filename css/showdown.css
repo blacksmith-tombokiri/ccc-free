@@ -31,11 +31,11 @@
   .live-app #live #table .sd-layout > [data-sd-side] > .poker-seat {padding:2px;gap:1px}
 }
 /* The existing result modal retains its scroll container and tabs. */
-#hand-details-dialog [data-sd-public] {display:grid;gap:6px;align-content:start}
-#hand-details-dialog [data-sd-player] {border-top:1px solid #425b70;padding-top:5px;display:grid;gap:3px}
-#hand-details-dialog [data-sd-player] header {display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;align-items:center}
-#hand-details-dialog [data-sd-player][data-sd-winner="true"] header {color:#a9dcb8}
-#hand-details-dialog [data-sd-holes],#hand-details-dialog [data-sd-board] {display:flex;gap:2px;min-width:0;justify-content:flex-start}
-#hand-details-dialog [data-sd-holes] .card,#hand-details-dialog [data-sd-board] .card {width:clamp(20px,3.3vw,32px);flex-shrink:1;min-width:0;height:auto;aspect-ratio:72/100}
-#hand-details-dialog [data-sd-reason] {color:#d5e0e9;font-size:12px;overflow-wrap:anywhere;line-height:1.35}
-#hand-details-dialog [data-sd-public] .best-five {flex-wrap:wrap}
+:is(#hand-details-dialog,#hand-history-dialog) [data-sd-public] {display:grid;gap:6px;align-content:start}
+:is(#hand-details-dialog,#hand-history-dialog) [data-sd-player] {border-top:1px solid #425b70;padding-top:5px;display:grid;gap:3px}
+:is(#hand-details-dialog,#hand-history-dialog) [data-sd-player] header {display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;align-items:center}
+:is(#hand-details-dialog,#hand-history-dialog) [data-sd-player][data-sd-winner="true"] header {color:#a9dcb8}
+:is(#hand-details-dialog,#hand-history-dialog) [data-sd-holes],:is(#hand-details-dialog,#hand-history-dialog) [data-sd-board] {display:flex;gap:2px;min-width:0;justify-content:flex-start}
+:is(#hand-details-dialog,#hand-history-dialog) [data-sd-holes] .card,:is(#hand-details-dialog,#hand-history-dialog) [data-sd-board] .card {width:clamp(20px,3.3vw,32px);flex-shrink:1;min-width:0;height:auto;aspect-ratio:72/100}
+:is(#hand-details-dialog,#hand-history-dialog) [data-sd-reason] {color:#d5e0e9;font-size:12px;overflow-wrap:anywhere;line-height:1.35}
+:is(#hand-details-dialog,#hand-history-dialog) [data-sd-public] .best-five {flex-wrap:wrap}

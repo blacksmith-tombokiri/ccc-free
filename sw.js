@@ -1,6 +1,6 @@
 /* CCC only. Increment RELEASE for every deployed game/asset change. */
 'use strict';
-const RELEASE = '1.0-pwa.9';
+const RELEASE = '1.0-pwa.10';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'ccc-free:' + BASE.pathname + ':';
 const CACHE = PREFIX + RELEASE;
@@ -47,6 +47,7 @@ const ASSETS = [
   'ui/equity-worker.mjs',
   'ui/guide-content.mjs',
   'ui/guide-controller.mjs',
+  'ui/hand-history.mjs',
   'ui/guide-renderer.mjs',
   'ui/quick-guide-content.mjs',
   'ui/quick-guide-renderer.mjs',
