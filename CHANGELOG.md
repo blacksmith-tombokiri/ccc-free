@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## CAREER STATISTICS Ver.1.0
+
+- 正常に保存されたハンドの累計を9種目×2モードで保持。途中終了・再開・100セッション圧縮に対応。既存16統計を流用。
+- PLAYER RECORDSに基本統計を表示。旧圧縮データは復元可能な基本統計のみ取り込み、詳細集計の対象範囲を表示。
+- 旧バックアップ読込対応。careerStatsを含む新バックアップは旧版非対応。PWA 1.0-pwa.11。エンジン・CPU・乱数は未変更。
+
 ## HAND HISTORY Ver.1.0
 
 - PLAYER RECORDSから全種目の最新30ハンドを再閲覧。HAND DETAILSを再利用し、MASKの匿名性を維持。

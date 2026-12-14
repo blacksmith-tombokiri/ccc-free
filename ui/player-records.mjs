@@ -6,6 +6,7 @@ import {
   outcomeLabel,
 } from '../engine/game-balance.mjs';
 import { esc } from './card-renderer.mjs';
+import { careerTotals } from './career-stats.mjs';
 
 import * as modGameBalance from '../engine/game-balance.mjs';
 import * as modCpuCharacterCatalog from '../cpu/cpu-character-catalog.mjs';
@@ -676,6 +677,24 @@ function overallStats(records) {
     played: played.size,
   };
 }
+function careerSection(career) {
+  if (!career) return '';
+  const all = careerTotals(career);
+  const groupHtml = mode => {
+    const g=careerTotals(career,{mode}),s=g.stats;
+    return '<h3>'+mode.replace('_',' ')+'</h3>'+grid([
+      ['HANDS RECORDED',num(s.hands+g.legacyHands)],
+      ['NET CHIPS',signed(s.netChips+g.legacyNet)],
+      ['HANDS WON',num(s.handsWon)],
+      ['HAND WIN RATE',pct(s.handsWon,s.hands)],
+      ['DETAILED HANDS',num(s.hands)],
+    ]);
+  };
+  return section('CAREER STATISTICS',grid([['TOTAL HANDS RECORDED',num(all.stats.hands+all.legacyHands)]])+
+    groupHtml('FREE_PLAY')+groupHtml('TOURNAMENT')+
+    '<p class="muted">正常に保存されたハンドの累計。勝率はポットを獲得したハンドの割合（分割獲得を含む）。旧版で消失した履歴は復元できません。</p>'+
+    (all.legacyBasicSessions||all.legacyMissingSessions?'<p class="muted">旧圧縮履歴：基本統計のみ '+num(all.legacyBasicSessions)+' セッション、ハンド統計なし '+num(all.legacyMissingSessions)+' セッション。勝率は詳細記録分のみ。</p>':''));
+}
 function overallSection(records) {
   const z = overallStats(records);
   return section(
@@ -964,11 +983,11 @@ function renderResult(r, records) {
   );
   return out;
 }
-function renderRecords(records, mode, id, length) {
+function renderRecords(records, mode, id, length, career = null) {
   if (mode === 'TOURNAMENT') {
     const z = tournament(records, id);
     return (
-      overallSection(records) +
+      overallSection(records) + careerSection(career) +
       section('PLAYER RADAR', radar(records)) +
       section(
         esc(getVariant(id).name) + ' / TOURNAMENT',
@@ -1005,7 +1024,7 @@ function renderRecords(records, mode, id, length) {
   const z = freePlayStats(records, id, length),
     { rows } = z;
   return (
-    overallSection(records) +
+    overallSection(records) + careerSection(career) +
     section(
       esc(getVariant(id).name) + ' / ' + esc(length),
       grid([
