@@ -197,10 +197,10 @@ class MenuSave {
     try {
       const state = this.c.checkpoint();
       if (!state) return;
-      this.pending = { state, result: s.result, key };
+      this.pending = { state, result: s.result, key, events: s.events };
       const newCompletion =
         state.phase === 'SESSION_END' && this.repo.data.lastResult?.sessionId !== state.sessionId;
-      const r = this.repo.saveCheckpoint(state, s.result);
+      const r = this.repo.saveCheckpoint(state, s.result, s.events);
       if (!r.ok) {
         this.status('保存できません: ' + r.code + '。以前の正常データは保持されています。', true);
         if (this.repo.conflict) queueMicrotask(() => cBlock(this.c));
@@ -208,7 +208,7 @@ class MenuSave {
       }
       this.savedKey = key;
       this.pending = null;
-      this.status(`保存済み · ${v.completedHands} HANDS${r.historyOmitted ? ' · HAND HISTORY未保存' : ''}`);
+      this.status(`保存済み · ${v.completedHands} HANDS${r.historyOmitted ? ' · HAND HISTORY未保存' : ''}${r.logOmitted ? ' · HAND LOG未保存' : ''}`);
       if (newCompletion)
         try {
           const a = window.CCCAnalytics,
@@ -492,7 +492,7 @@ class MenuSave {
       try {
         this.download(
           JSON.stringify(
-            saveRepository.checkpointData(this.repo.data, this.pending.state, this.pending.result),
+            saveRepository.checkpointData(this.repo.data, this.pending.state, this.pending.result, this.pending.events),
             null,
             2,
           ),
