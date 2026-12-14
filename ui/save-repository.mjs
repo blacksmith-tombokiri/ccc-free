@@ -7,6 +7,7 @@ import * as resultRenderer from './result-renderer.mjs';
 import * as playerRecords from './player-records.mjs';
 import { advanceCareer, seedCareer, validateCareer } from './career-stats.mjs';
 import { appendHandHistory, validateHandHistory } from './hand-history.mjs';
+import { appendHandLog, pruneHandLog, validateHandLog } from './hand-log.mjs';
 
 export { validateData };
 export { parseBackup };
@@ -202,9 +203,10 @@ function validateResult(r) {
 function validateData(data) {
   const d = structuredClone(data);
   if (!Object.hasOwn(d, 'lastSetup')) d.lastSetup = setupFrom(d.activeSession ?? d.lastResult);
-  check(keys(d, [...Object.keys(emptyData()), ...(Object.hasOwn(d, 'handHistory') ? ['handHistory'] : []), ...(Object.hasOwn(d, 'careerStats') ? ['careerStats'] : [])]));
+  check(keys(d, [...Object.keys(emptyData()), ...(Object.hasOwn(d, 'handHistory') ? ['handHistory'] : []), ...(Object.hasOwn(d, 'careerStats') ? ['careerStats'] : []), ...(Object.hasOwn(d, 'handLog') ? ['handLog'] : [])]));
   if (Object.hasOwn(d, 'careerStats')) validateCareer(d.careerStats);
   if (Object.hasOwn(d, 'handHistory')) validateHandHistory(d.handHistory);
+  if (Object.hasOwn(d, 'handLog')) validateHandLog(d.handLog,d.handHistory);
   const p = d.lastSetup;
   check(
     keys(p, Object.keys(defaultSetup())) &&
@@ -267,7 +269,7 @@ function parseBackup(raw) {
   }
   return validateData(d);
 }
-function checkpointData(data, checkpoint, result = null) {
+function checkpointData(data, checkpoint, result = null, events = []) {
   const d = structuredClone(data);
   d.careerStats = advanceCareer(d, checkpoint);
   d.activeSession = structuredClone(checkpoint);
@@ -283,6 +285,11 @@ function checkpointData(data, checkpoint, result = null) {
       d.handHistory=appendHandHistory(d.handHistory??[],checkpoint,roster);
     } catch {} // Optional history must not block an otherwise valid checkpoint.
   }
+  pruneHandLog(d.handLog,d.handHistory);
+  try {
+    const log=appendHandLog(d.handLog,d.handHistory,checkpoint.lastHandSummary?.handId,events);
+    if(log)d.handLog=log;
+  } catch {} // Optional log must never block a valid checkpoint.
   return d;
 }
 function describeData(d) {
@@ -302,6 +309,11 @@ function describeData(d) {
         }
       : null,
   };
+}
+function trimOptional(data){
+  if(data.handLog?.entries.length){data.handLog.entries.shift();return true;}
+  if(data.handHistory?.length){data.handHistory.shift();pruneHandLog(data.handLog,data.handHistory);return true;}
+  return false;
 }
 /** Single-envelope storage; never mutates the committed state before setItem succeeds. */
 class SaveRepository {
@@ -353,7 +365,7 @@ class SaveRepository {
     try {
       valid = validateData(candidate);
       raw = JSON.stringify(valid);
-      while (bytes(raw)>MAX_BYTES && valid.handHistory?.length) { valid.handHistory.shift(); raw=JSON.stringify(valid); }
+      while (bytes(raw)>MAX_BYTES && trimOptional(valid)) raw=JSON.stringify(valid);
       check(bytes(raw) <= MAX_BYTES, 'FILE_TOO_LARGE');
     } catch (e) {
       return { ok: false, code: e.message };
@@ -367,8 +379,8 @@ class SaveRepository {
       for (;;) {
         try { this.#storage.setItem(STORAGE_KEY, raw); break; }
         catch (e) {
-          if (e?.name!=='QuotaExceededError'||!valid.handHistory?.length) throw e;
-          valid.handHistory.shift(); raw=JSON.stringify(valid);
+          if (e?.name!=='QuotaExceededError'||!trimOptional(valid)) throw e;
+          raw=JSON.stringify(valid);
         }
       }
     } catch {
@@ -381,9 +393,10 @@ class SaveRepository {
     this.#invalid = false;
     return { ok: true };
   }
-  saveCheckpoint(checkpoint, result) {
-    const saved=this.commit(checkpointData(this.#data, checkpoint, result));
+  saveCheckpoint(checkpoint, result, events = []) {
+    const saved=this.commit(checkpointData(this.#data, checkpoint, result, events));
     if(saved.ok && checkpoint.lastHandSummary && !this.#data.handHistory?.some(e=>e.summary.handId===checkpoint.lastHandSummary.handId)) saved.historyOmitted=true;
+    if(saved.ok && events.some(e=>e.type==='HAND_EVENT'&&e.event?.type==='hand_completed'&&e.handId===checkpoint.lastHandSummary?.handId) && !this.#data.handLog?.entries.some(e=>e.handId===checkpoint.lastHandSummary.handId)) saved.logOmitted=true;
     return saved;
   }
   saveSettings(patch) {
